@@ -41,5 +41,8 @@ add_action(
 		require_once __DIR__ . '/includes/class-shiplico-wc-api-exception.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-api.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-order-data.php';
+		require_once __DIR__ . '/includes/class-shiplico-wc-sender.php';
+
+		Shiplico_WC_Sender::init();
 	}
 );

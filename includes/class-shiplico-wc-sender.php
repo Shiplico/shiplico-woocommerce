@@ -1,0 +1,84 @@
+<?php
+/**
+ * Sends the orders.
+ *
+ * @package Shiplico_WooCommerce
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Sends the paid orders to Shiplico in the queue of WooCommerce, so the checkout never waits for Shiplico.
+ */
+class Shiplico_WC_Sender {
+
+	const ACTION = 'shiplico_send_order';
+
+	/**
+	 * Listens to the orders.
+	 */
+	public static function init(): void {
+		add_action( 'woocommerce_order_status_processing', array( __CLASS__, 'schedule' ) );
+		add_action( self::ACTION, array( __CLASS__, 'send' ), 10, 2 );
+	}
+
+	/**
+	 * Puts an order in the queue. Sending the same order twice only updates it in Shiplico.
+	 *
+	 * @param int|WC_Order $order The order or its identifier.
+	 */
+	public static function schedule( $order ): void {
+		$order = wc_get_order( $order );
+		if ( $order instanceof WC_Order && self::is_waiting( $order ) && Shiplico_WC_API::from_settings() ) {
+			as_enqueue_async_action( self::ACTION, array( $order->get_id() ), 'shiplico' );
+		}
+	}
+
+	/**
+	 * Sends an order.
+	 *
+	 * @param int $order_id The identifier of the order.
+	 * @param int $attempt  The number of the attempt.
+	 */
+	public static function send( $order_id, $attempt = 1 ): void {
+		$order = wc_get_order( $order_id );
+		$api   = Shiplico_WC_API::from_settings();
+		if ( ! $order instanceof WC_Order || ! self::is_waiting( $order ) || ! $api ) {
+			return;
+		}
+
+		try {
+			$api->send_order( (string) $order->get_id(), Shiplico_WC_Order_Data::build( $order ) );
+		} catch ( Shiplico_WC_API_Exception $exception ) {
+			self::fail( $order, $exception, (int) $attempt );
+
+			return;
+		}
+	}
+
+	/**
+	 * Tells whether the order is paid and waits for its parcel.
+	 *
+	 * @param WC_Order $order The order.
+	 */
+	private static function is_waiting( WC_Order $order ): bool {
+		return $order->has_status( 'processing' ) && Shiplico_WC_Order_Data::must_ship( $order );
+	}
+
+	/**
+	 * Tells the merchant why the order did not leave.
+	 *
+	 * @param WC_Order                  $order     The order.
+	 * @param Shiplico_WC_API_Exception $exception The error.
+	 * @param int                       $attempt   The number of the attempt.
+	 */
+	private static function fail( WC_Order $order, Shiplico_WC_API_Exception $exception, int $attempt ): void {
+		// The order is in a batch or has a label in Shiplico, so the changes come too late.
+		if ( 409 === $exception->getCode() ) {
+			return;
+		}
+
+		/* translators: %s: explanation of the error. */
+		$order->add_order_note( sprintf( __( 'The order did not reach Shiplico. %s', 'shiplico-woocommerce' ), $exception->getMessage() ) );
+	}
+}
