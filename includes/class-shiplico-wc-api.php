@@ -61,6 +61,60 @@ class Shiplico_WC_API {
 	}
 
 	/**
+	 * Creates an address that receives the events. Only this answer contains the secret.
+	 *
+	 * @param string   $url    The address.
+	 * @param string[] $events The events.
+	 *
+	 * @return array<string, mixed>
+	 *
+	 * @throws Shiplico_WC_API_Exception When Shiplico does not accept the address.
+	 */
+	public function create_webhook( string $url, array $events ): array {
+		return $this->request(
+			'POST',
+			'webhook-endpoints',
+			array(
+				'url'    => $url,
+				'events' => $events,
+			)
+		);
+	}
+
+	/**
+	 * Replaces an address that receives the events. A paused address starts again.
+	 *
+	 * @param string   $id     The identifier of the address.
+	 * @param string   $url    The address.
+	 * @param string[] $events The events.
+	 *
+	 * @return array<string, mixed>
+	 *
+	 * @throws Shiplico_WC_API_Exception When Shiplico does not accept the address.
+	 */
+	public function update_webhook( string $id, string $url, array $events ): array {
+		return $this->request(
+			'PUT',
+			'webhook-endpoints/' . rawurlencode( $id ),
+			array(
+				'url'    => $url,
+				'events' => $events,
+			)
+		);
+	}
+
+	/**
+	 * Deletes an address that receives the events.
+	 *
+	 * @param string $id The identifier of the address.
+	 *
+	 * @throws Shiplico_WC_API_Exception When Shiplico does not delete the address.
+	 */
+	public function delete_webhook( string $id ): void {
+		$this->request( 'DELETE', 'webhook-endpoints/' . rawurlencode( $id ) );
+	}
+
+	/**
 	 * Calls the API.
 	 *
 	 * @param string                    $method The HTTP method.
