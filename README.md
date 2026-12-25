@@ -65,3 +65,28 @@ add_filter( 'shiplico_order_data', function ( array $data, WC_Order $order ): ar
 ## Uninstallation
 
 Delete the plugin in WordPress. The plugin deletes its settings and its address in Shiplico. The notes and the tracking numbers stay in the orders.
+
+## Development
+
+Install the tools, then check the coding standard:
+
+```bash
+composer install
+composer lint
+```
+
+The tests run in a real WordPress with WooCommerce. They need a database, which they empty:
+
+```bash
+docker run -d --name shiplico-tests -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_test mariadb:10.6
+bin/install-shop.sh 7.2 11.4.1
+composer test
+```
+
+The variables `WP_TESTS_DB_HOST`, `WP_TESTS_DB_NAME`, `WP_TESTS_DB_USER` and `WP_TESTS_DB_PASSWORD` choose another database.
+
+Build the archive that WordPress imports:
+
+```bash
+make zip
+```
