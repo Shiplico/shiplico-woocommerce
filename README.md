@@ -36,3 +36,13 @@ The plugin works with the order tables of WooCommerce (HPOS) and with the block 
 5. Open **WooCommerce > Settings > Integrations > Shiplico**, give the address of the API and the key, then save.
 
 The plugin checks the key. It then asks Shiplico to send the tracking numbers to the shop.
+
+## How it works
+
+1. An order gets the status **Processing**. The plugin puts it in the queue of WooCommerce, so the checkout never waits for Shiplico.
+2. The queue sends the order to Shiplico. If Shiplico does not answer, the plugin tries again five times during about nine hours, then writes a private note.
+3. If Shiplico finds a problem, such as a missing phone number, the plugin writes it in a private note.
+4. You correct the order and save it: the plugin sends it again. **Send to Shiplico** in the actions of the order does the same.
+5. You create the label in Shiplico. The tracking number arrives in a note of the order.
+
+Downloads and local pickups are not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop.
