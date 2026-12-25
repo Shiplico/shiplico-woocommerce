@@ -38,3 +38,21 @@ Nothing is sent before you save an API key.
 4. Open **WooCommerce > Settings > Integrations > Shiplico**, give the address of the API and the key, then save.
 
 The address of the shop must start with https:// to receive the tracking numbers.
+
+== Frequently Asked Questions ==
+
+= Do I need this plugin? =
+
+No. Shiplico can also read the orders with a key of the REST API of WooCommerce, without a plugin. The plugin adds the automatic sending, the notes about the problems and the pickup points. Use one method only, or the orders arrive twice.
+
+= Which orders are sent? =
+
+The orders with the status Processing and a delivery method. Downloads and local pickups are not sent.
+
+= Why is there no weight in Shiplico? =
+
+A product of the order has no weight. The plugin never invents a weight.
+
+= What happens if Shiplico does not answer? =
+
+The plugin tries again five times during about nine hours. It then writes a private note in the order.
