@@ -90,3 +90,7 @@ Build the archive that WordPress imports:
 ```bash
 make zip
 ```
+
+## License
+
+This plugin is released under the [GNU General Public License, version 2 or later](license.txt).
