@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '7.4', wordpress: '6.6', woocommerce: '9.0.0' }
+          - { php: '8.3', wordpress: '7.2', woocommerce: '11.4.1' }
+    services:
+      database:
+        image: mariadb:10.6
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli
+          ini-values: memory_limit=1G
+          coverage: none
+      - run: composer update --no-interaction --no-progress --with wp-phpunit/wp-phpunit:~${{ matrix.wordpress }}.0
+      - run: bin/install-shop.sh ${{ matrix.wordpress }} ${{ matrix.woocommerce }}
+      - run: composer test
