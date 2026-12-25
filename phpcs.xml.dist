@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<ruleset name="Shiplico for WooCommerce">
+	<description>Coding standard of the plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>./.cache/*</exclude-pattern>
+	<exclude-pattern>./vendor/*</exclude-pattern>
+	<exclude-pattern>./languages/*</exclude-pattern>
+
+	<config name="minimum_wp_version" value="6.6"/>
+	<config name="testVersion" value="7.4-"/>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg value="ps"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="shiplico-woocommerce"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- The tests follow the naming of PHPUnit. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>./tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting">
+		<exclude-pattern>./tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Commenting.DocComment.MissingShort">
+		<exclude-pattern>./tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions">
+		<exclude-pattern>./tests/*</exclude-pattern>
+	</rule>
+</ruleset>
