@@ -70,3 +70,12 @@ add_filter(
 		return $links;
 	}
 );
+
+register_deactivation_hook(
+	__FILE__,
+	static function () {
+		if ( function_exists( 'as_unschedule_all_actions' ) ) {
+			as_unschedule_all_actions( '', array(), 'shiplico' );
+		}
+	}
+);
