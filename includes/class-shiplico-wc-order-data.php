@@ -59,7 +59,15 @@ class Shiplico_WC_Order_Data {
 			$data['pickupNetwork'] = 'colissimo';
 		}
 
-		return array_filter( $data, array( __CLASS__, 'is_filled' ) );
+		/**
+		 * Changes the order before it goes to Shiplico, for example to add the pickup point of another plugin.
+		 *
+		 * @since 0.1.0
+		 *
+		 * @param array<string, mixed> $data  The order in the format of the API.
+		 * @param WC_Order             $order The order.
+		 */
+		return array_filter( (array) apply_filters( 'shiplico_order_data', $data, $order ), array( __CLASS__, 'is_filled' ) );
 	}
 
 	/**
