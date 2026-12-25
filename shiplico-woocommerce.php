@@ -1,0 +1,24 @@
+<?php
+/**
+ * Plugin Name: Shiplico for WooCommerce
+ * Plugin URI: https://github.com/Shiplico/shiplico-woocommerce
+ * Description: Sends the paid orders to Shiplico and writes the tracking numbers in them.
+ * Author: Shiplico
+ * Author URI: https://github.com/Shiplico
+ * Version: 0.1.0
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
+ * Requires Plugins: woocommerce
+ * WC requires at least: 9.0
+ * WC tested up to: 11.4
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: shiplico-woocommerce
+ * Domain Path: /languages
+ *
+ * @package Shiplico_WooCommerce
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'SHIPLICO_WC_VERSION', '0.1.0' );
