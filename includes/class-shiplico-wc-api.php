@@ -115,6 +115,15 @@ class Shiplico_WC_API {
 	}
 
 	/**
+	 * Checks that the key opens a shop.
+	 *
+	 * @throws Shiplico_WC_API_Exception When the key does not work.
+	 */
+	public function check(): void {
+		$this->request( 'GET', 'webhook-endpoints' );
+	}
+
+	/**
 	 * Calls the API.
 	 *
 	 * @param string                    $method The HTTP method.
