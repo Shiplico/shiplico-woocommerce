@@ -61,6 +61,13 @@ add_action(
 	}
 );
 
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'shiplico-woocommerce', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
+);
+
 add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),
 	static function ( $links ) {

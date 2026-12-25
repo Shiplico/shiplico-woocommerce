@@ -1,0 +1,142 @@
+# Copyright (C) 2026 Shiplico
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Shiplico\n"
+"Last-Translator: Shiplico\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-25 18:00+0000\n"
+"POT-Creation-Date: 2026-12-25T18:03:37+00:00\n"
+"Project-Id-Version: Shiplico for WooCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Shiplico/shiplico-woocommerce/issues\n"
+"X-Domain: shiplico-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: shiplico-woocommerce.php:3
+msgid "Shiplico for WooCommerce"
+msgstr "Shiplico pour WooCommerce"
+
+#. Plugin URI of the plugin
+#: shiplico-woocommerce.php:4
+msgid "https://github.com/Shiplico/shiplico-woocommerce"
+msgstr "https://github.com/Shiplico/shiplico-woocommerce"
+
+#. Description of the plugin
+#: shiplico-woocommerce.php:5
+msgid "Sends the paid orders to Shiplico and writes the tracking numbers in them."
+msgstr "Envoie les commandes payées à Shiplico et y inscrit les numéros de suivi."
+
+#. Author of the plugin
+#: shiplico-woocommerce.php:6
+msgid "Shiplico"
+msgstr "Shiplico"
+
+#. Author URI of the plugin
+#: shiplico-woocommerce.php:7
+msgid "https://github.com/Shiplico"
+msgstr "https://github.com/Shiplico"
+
+#: includes/class-shiplico-wc-api.php:182
+msgid "The API key is missing, unknown or revoked."
+msgstr "La clé API est absente, inconnue ou révoquée."
+
+#: includes/class-shiplico-wc-api.php:184
+msgid "The plan of the shop does not include the API."
+msgstr "L’offre de la boutique ne comprend pas l’API."
+
+#. translators: %d: HTTP status.
+#: includes/class-shiplico-wc-api.php:188
+#, php-format
+msgid "Shiplico answered with the status %d."
+msgstr "Shiplico a répondu avec le statut %d."
+
+#: includes/class-shiplico-wc-integration.php:21
+msgid "Sends the paid orders to Shiplico and writes the tracking numbers in them. In Shiplico, choose the source \"CSV file\" for this shop, so the orders do not arrive twice."
+msgstr "Envoie les commandes payées à Shiplico et y inscrit les numéros de suivi. Dans Shiplico, choisissez la source « Fichier CSV » pour cette boutique, afin que les commandes n’arrivent pas deux fois."
+
+#: includes/class-shiplico-wc-integration.php:34
+msgid "Address of the API"
+msgstr "Adresse de l’API"
+
+#: includes/class-shiplico-wc-integration.php:36
+msgid "The address of Shiplico with \"api.\" in front of its name."
+msgstr "L’adresse de Shiplico avec « api. » devant son nom."
+
+#: includes/class-shiplico-wc-integration.php:40
+msgid "API key"
+msgstr "Clé API"
+
+#: includes/class-shiplico-wc-integration.php:42
+msgid "In Shiplico, open \"API keys\" and create a key for this shop only."
+msgstr "Dans Shiplico, ouvrez « Clés API » et créez une clé pour cette boutique uniquement."
+
+#: includes/class-shiplico-wc-integration.php:46
+msgid "Tracking number"
+msgstr "Numéro de suivi"
+
+#: includes/class-shiplico-wc-integration.php:48
+msgid "Send the tracking number to the buyer by email"
+msgstr "Envoyer le numéro de suivi à l’acheteur par e-mail"
+
+#: includes/class-shiplico-wc-integration.php:49
+msgid "Without this option, the number goes in a private note of the order."
+msgstr "Sans cette option, le numéro est inscrit dans une note privée de la commande."
+
+#: includes/class-shiplico-wc-integration.php:69
+msgid "The address of the API must start with https://."
+msgstr "L’adresse de l’API doit commencer par https://."
+
+#: includes/class-shiplico-wc-integration.php:103
+msgid "The orders go to Shiplico, but the tracking numbers do not come back: the address of the shop must start with https://."
+msgstr "Les commandes partent vers Shiplico, mais les numéros de suivi ne reviennent pas : l’adresse de la boutique doit commencer par https://."
+
+#. translators: %s: explanation of the error.
+#: includes/class-shiplico-wc-integration.php:110
+#, php-format
+msgid "The connection to Shiplico does not work. %s"
+msgstr "La connexion à Shiplico ne fonctionne pas. %s"
+
+#: includes/class-shiplico-wc-integration.php:115
+msgid "The shop is connected to Shiplico."
+msgstr "La boutique est connectée à Shiplico."
+
+#: includes/class-shiplico-wc-sender.php:81
+msgid "Send to Shiplico"
+msgstr "Envoyer à Shiplico"
+
+#. translators: %s: explanation of the error.
+#: includes/class-shiplico-wc-sender.php:117
+#, php-format
+msgid "The order did not reach Shiplico. %s"
+msgstr "La commande n’est pas arrivée dans Shiplico. %s"
+
+#: includes/class-shiplico-wc-sender.php:141
+msgid "Shiplico needs a correction before the shipment:"
+msgstr "Shiplico attend une correction avant l’expédition :"
+
+#. translators: 1: name of the field, 2: what the merchant must do.
+#: includes/class-shiplico-wc-sender.php:144
+#, php-format
+msgid "- %1$s: %2$s"
+msgstr "- %1$s : %2$s"
+
+#. translators: %s: tracking number.
+#: includes/class-shiplico-wc-tracking.php:50
+#, php-format
+msgid "The label with the tracking number %s was cancelled in Shiplico."
+msgstr "L’étiquette avec le numéro de suivi %s a été annulée dans Shiplico."
+
+#. translators: 1: carrier, 2: tracking number, 3: address of the tracking page.
+#: includes/class-shiplico-wc-tracking.php:73
+#, php-format
+msgid "Your parcel leaves with %1$s. Tracking number: %2$s. %3$s"
+msgstr "Votre colis part avec %1$s. Numéro de suivi : %2$s. %3$s"
+
+#: shiplico-woocommerce.php:75
+msgid "Settings"
+msgstr "Réglages"
