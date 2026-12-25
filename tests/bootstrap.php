@@ -26,3 +26,4 @@ tests_add_filter(
 );
 
 require $shiplico_wp_phpunit . '/includes/bootstrap.php';
+require_once __DIR__ . '/ShopTestCase.php';
