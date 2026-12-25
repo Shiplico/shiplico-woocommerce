@@ -42,7 +42,9 @@ add_action(
 		require_once __DIR__ . '/includes/class-shiplico-wc-api.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-order-data.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-sender.php';
+		require_once __DIR__ . '/includes/class-shiplico-wc-tracking.php';
 
 		Shiplico_WC_Sender::init();
+		Shiplico_WC_Tracking::init();
 	}
 );
