@@ -37,7 +37,7 @@ class SenderTest extends ShopTestCase {
 		Shiplico_WC_Sender::send( $order->get_id() );
 
 		$this->assertSame( 'PUT', $this->calls[0]['method'] );
-		$this->assertSame( 'https://api.example.com/orders/' . $order->get_id(), $this->calls[0]['url'] );
+		$this->assertSame( Shiplico_WC_API::URL . '/orders/' . $order->get_id(), $this->calls[0]['url'] );
 		$this->assertSame( 'Bearer test-key', $this->calls[0]['headers']['Authorization'] );
 		$this->assertSame( $order->get_order_number(), $this->calls[0]['body']['reference'] );
 	}

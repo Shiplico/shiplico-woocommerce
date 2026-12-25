@@ -21,7 +21,6 @@ abstract class ShopTestCase extends WP_UnitTestCase {
 		update_option(
 			'woocommerce_shiplico_settings',
 			array(
-				'api_url'      => 'https://api.example.com',
 				'api_key'      => 'test-key',
 				'notify_buyer' => 'no',
 			)
@@ -46,7 +45,7 @@ abstract class ShopTestCase extends WP_UnitTestCase {
 	}
 
 	public function answer( $answer, $options, $url ) {
-		if ( 0 !== strpos( $url, 'https://api.example.com/' ) ) {
+		if ( 0 !== strpos( $url, Shiplico_WC_API::URL . '/' ) ) {
 			return new WP_Error( 'network', 'The tests do not use the network.' );
 		}
 		$this->calls[] = array(

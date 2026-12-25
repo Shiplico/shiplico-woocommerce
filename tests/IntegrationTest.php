@@ -24,11 +24,10 @@ class IntegrationTest extends ShopTestCase {
 		parent::tear_down();
 	}
 
-	private function save( string $url = 'https://api.example.com/' ): Shiplico_WC_Integration {
+	private function save(): Shiplico_WC_Integration {
 		$integration = new Shiplico_WC_Integration();
 		$integration->set_post_data(
 			array(
-				'woocommerce_shiplico_api_url' => $url,
 				'woocommerce_shiplico_api_key' => 'test-key',
 			)
 		);
@@ -46,7 +45,7 @@ class IntegrationTest extends ShopTestCase {
 		$integration = $this->save();
 
 		$this->assertSame( array(), $integration->get_errors() );
-		$this->assertSame( 'https://api.example.com/webhook-endpoints', $this->calls[0]['url'] );
+		$this->assertSame( Shiplico_WC_API::URL . '/webhook-endpoints', $this->calls[0]['url'] );
 		$this->assertSame(
 			array(
 				'url'    => Shiplico_WC_Webhook::url(),
@@ -86,13 +85,6 @@ class IntegrationTest extends ShopTestCase {
 		$this->will_answer( 401 );
 
 		$this->assertStringContainsString( 'The API key is missing, unknown or revoked.', implode( $this->save()->get_errors() ) );
-	}
-
-	public function test_refuses_an_address_without_encryption() {
-		$integration = $this->save( 'http://api.example.com' );
-
-		$this->assertStringContainsString( 'must start with https://', implode( $integration->get_errors() ) );
-		$this->assertSame( 'https://api.example.com', get_option( 'woocommerce_shiplico_settings' )['api_url'] );
 	}
 
 	public function test_warns_when_the_shop_has_no_encryption() {

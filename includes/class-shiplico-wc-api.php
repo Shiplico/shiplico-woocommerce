@@ -12,12 +12,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Shiplico_WC_API {
 
-	/**
-	 * The address of the API.
-	 *
-	 * @var string
-	 */
-	private $url;
+	const URL = 'https://api.shiplico.example';
 
 	/**
 	 * The key of the shop.
@@ -29,11 +24,9 @@ class Shiplico_WC_API {
 	/**
 	 * Creates the client.
 	 *
-	 * @param string $url The address of the API.
 	 * @param string $key The key of the shop.
 	 */
-	public function __construct( string $url, string $key ) {
-		$this->url = untrailingslashit( $url );
+	public function __construct( string $key ) {
 		$this->key = $key;
 	}
 
@@ -43,7 +36,7 @@ class Shiplico_WC_API {
 	public static function from_settings(): ?self {
 		$settings = get_option( 'woocommerce_shiplico_settings', array() );
 
-		return empty( $settings['api_url'] ) || empty( $settings['api_key'] ) ? null : new self( $settings['api_url'], $settings['api_key'] );
+		return empty( $settings['api_key'] ) ? null : new self( $settings['api_key'] );
 	}
 
 	/**
@@ -135,8 +128,16 @@ class Shiplico_WC_API {
 	 * @throws Shiplico_WC_API_Exception When the answer is not a success.
 	 */
 	private function request( string $method, string $path, ?array $body = null ): array {
+		/**
+		 * Changes the address of the API, for your tests.
+		 *
+		 * @since 0.1.0
+		 *
+		 * @param string $url The address.
+		 */
+		$url      = apply_filters( 'shiplico_api_url', self::URL );
 		$response = wp_remote_request(
-			$this->url . '/' . $path,
+			$url . '/' . $path,
 			array(
 				'method'      => $method,
 				'timeout'     => 15,
