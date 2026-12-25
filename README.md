@@ -46,3 +46,18 @@ The plugin checks the key. It then asks Shiplico to send the tracking numbers to
 5. You create the label in Shiplico. The tracking number arrives in a note of the order.
 
 Downloads and local pickups are not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop.
+
+## Pickup points
+
+The plugin reads the points of the official Colissimo plugin. For another plugin, add the point with the `shiplico_order_data` filter:
+
+```php
+add_filter( 'shiplico_order_data', function ( array $data, WC_Order $order ): array {
+	$data['pickupPoint']   = $order->get_meta( '_my_pickup_point' );
+	$data['pickupNetwork'] = 'mondial_relay';
+
+	return $data;
+}, 10, 2 );
+```
+
+`pickupPoint` has six digits. `pickupNetwork` is `colissimo` or `mondial_relay`. The filter can change every field of the order. The page "API" of the Shiplico documentation lists the fields.
