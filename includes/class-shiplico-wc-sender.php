@@ -14,6 +14,9 @@ class Shiplico_WC_Sender {
 
 	const ACTION = 'shiplico_send_order';
 
+	/** The number of seconds before each new attempt. */
+	const DELAYS = array( 60, 300, 1800, 7200, 21600 );
+
 	/**
 	 * Listens to the orders.
 	 */
@@ -66,7 +69,7 @@ class Shiplico_WC_Sender {
 	}
 
 	/**
-	 * Tells the merchant why the order did not leave.
+	 * Tries again later, or tells the merchant why the order did not leave.
 	 *
 	 * @param WC_Order                  $order     The order.
 	 * @param Shiplico_WC_API_Exception $exception The error.
@@ -75,6 +78,13 @@ class Shiplico_WC_Sender {
 	private static function fail( WC_Order $order, Shiplico_WC_API_Exception $exception, int $attempt ): void {
 		// The order is in a batch or has a label in Shiplico, so the changes come too late.
 		if ( 409 === $exception->getCode() ) {
+			return;
+		}
+
+		if ( $exception->is_temporary() && isset( self::DELAYS[ $attempt - 1 ] ) ) {
+			$delay = max( self::DELAYS[ $attempt - 1 ], $exception->get_retry_after() );
+			as_schedule_single_action( time() + $delay, self::ACTION, array( $order->get_id(), $attempt + 1 ), 'shiplico' );
+
 			return;
 		}
 
