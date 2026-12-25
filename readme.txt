@@ -56,3 +56,11 @@ A product of the order has no weight. The plugin never invents a weight.
 = What happens if Shiplico does not answer? =
 
 The plugin tries again five times during about nine hours. It then writes a private note in the order.
+
+== Changelog ==
+
+= 0.1.0 - 2026-12-25 =
+* Add - Send the paid orders to Shiplico.
+* Add - Write the problems of an order in a private note.
+* Add - Write the tracking number in the order.
+* Add - Send the pickup points of the official Colissimo plugin.

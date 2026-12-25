@@ -1,0 +1,7 @@
+*** Shiplico for WooCommerce Changelog ***
+
+2026-12-25 - version 0.1.0
+* Add - Send the paid orders to Shiplico.
+* Add - Write the problems of an order in a private note.
+* Add - Write the tracking number in the order.
+* Add - Send the pickup points of the official Colissimo plugin.
