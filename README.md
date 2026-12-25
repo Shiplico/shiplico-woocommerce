@@ -61,3 +61,7 @@ add_filter( 'shiplico_order_data', function ( array $data, WC_Order $order ): ar
 ```
 
 `pickupPoint` has six digits. `pickupNetwork` is `colissimo` or `mondial_relay`. The filter can change every field of the order. The page "API" of the Shiplico documentation lists the fields.
+
+## Uninstallation
+
+Delete the plugin in WordPress. The plugin deletes its settings and its address in Shiplico. The notes and the tracking numbers stay in the orders.
