@@ -2,6 +2,7 @@
 /.gitattributes export-ignore
 /.github export-ignore
 /.gitignore export-ignore
+/.releaserc.json export-ignore
 /Makefile export-ignore
 /README.md export-ignore
 /bin export-ignore
