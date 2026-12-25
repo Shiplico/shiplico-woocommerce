@@ -25,6 +25,8 @@ class Shiplico_WC_Sender {
 	 */
 	public static function init(): void {
 		add_action( 'woocommerce_order_status_processing', array( __CLASS__, 'schedule' ) );
+		// WooCommerce saves the address with the priority 40.
+		add_action( 'woocommerce_process_shop_order_meta', array( __CLASS__, 'schedule' ), 60 );
 		add_action( self::ACTION, array( __CLASS__, 'send' ), 10, 2 );
 	}
 
