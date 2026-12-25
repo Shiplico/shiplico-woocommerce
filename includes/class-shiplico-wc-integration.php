@@ -53,6 +53,26 @@ class Shiplico_WC_Integration extends WC_Integration {
 	}
 
 	/**
+	 * Refuses an address that would carry the key without encryption.
+	 *
+	 * @param string $key   The name of the field.
+	 * @param string $value The address.
+	 *
+	 * @return string
+	 *
+	 * @throws Exception When the address is not valid.
+	 */
+	public function validate_api_url_field( $key, $value ) {
+		$value     = untrailingslashit( esc_url_raw( trim( (string) $value ) ) );
+		$protocols = in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ? array( 'http', 'https' ) : array( 'https' );
+		if ( '' !== $value && ! in_array( wp_parse_url( $value, PHP_URL_SCHEME ), $protocols, true ) ) {
+			throw new Exception( esc_html__( 'The address of the API must start with https://.', 'shiplico-woocommerce' ) );
+		}
+
+		return $value;
+	}
+
+	/**
 	 * Saves the settings, then connects the shop.
 	 *
 	 * @return bool
