@@ -59,8 +59,4 @@ The plugin tries again five times during about nine hours. It then writes a priv
 
 == Changelog ==
 
-= 0.1.0 - 2026-12-25 =
-* Add - Send the paid orders to Shiplico.
-* Add - Write the problems of an order in a private note.
-* Add - Write the tracking number in the order.
-* Add - Send the pickup points of the official Colissimo plugin.
+The [page of the releases](https://github.com/Shiplico/shiplico-woocommerce/releases) lists the changes of each version.
