@@ -88,7 +88,7 @@ class Shiplico_WC_Integration extends WC_Integration {
 	}
 
 	/**
-	 * Checks the key.
+	 * Checks the key and asks Shiplico to send the tracking numbers to this shop.
 	 */
 	private function connect(): void {
 		$api = Shiplico_WC_API::from_settings();
@@ -97,7 +97,14 @@ class Shiplico_WC_Integration extends WC_Integration {
 		}
 
 		try {
-			$api->check();
+			$url = Shiplico_WC_Webhook::url();
+			if ( 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) ) {
+				$api->check();
+				$this->add_error( __( 'The orders go to Shiplico, but the tracking numbers do not come back: the address of the shop must start with https://.', 'shiplico-woocommerce' ) );
+
+				return;
+			}
+			$this->register_webhook( $api, $url );
 		} catch ( Shiplico_WC_API_Exception $exception ) {
 			/* translators: %s: explanation of the error. */
 			$this->add_error( sprintf( __( 'The connection to Shiplico does not work. %s', 'shiplico-woocommerce' ), $exception->getMessage() ) );
@@ -106,5 +113,39 @@ class Shiplico_WC_Integration extends WC_Integration {
 		}
 
 		WC_Admin_Settings::add_message( __( 'The shop is connected to Shiplico.', 'shiplico-woocommerce' ) );
+	}
+
+	/**
+	 * Creates the address that receives the tracking numbers, or replaces the one that exists.
+	 *
+	 * @param Shiplico_WC_API $api The client.
+	 * @param string          $url The address.
+	 *
+	 * @throws Shiplico_WC_API_Exception When Shiplico does not accept the address.
+	 */
+	private function register_webhook( Shiplico_WC_API $api, string $url ): void {
+		$webhook = get_option( Shiplico_WC_Webhook::OPTION, array() );
+		if ( ! empty( $webhook['id'] ) ) {
+			try {
+				$api->update_webhook( $webhook['id'], $url, Shiplico_WC_Webhook::EVENTS );
+
+				return;
+			} catch ( Shiplico_WC_API_Exception $exception ) {
+				// The address was deleted in Shiplico, or the key opens another shop.
+				if ( 404 !== $exception->getCode() ) {
+					throw $exception;
+				}
+			}
+		}
+
+		$webhook = $api->create_webhook( $url, Shiplico_WC_Webhook::EVENTS );
+		update_option(
+			Shiplico_WC_Webhook::OPTION,
+			array(
+				'id'     => $webhook['id'] ?? '',
+				'secret' => $webhook['secret'] ?? '',
+			),
+			false
+		);
 	}
 }
