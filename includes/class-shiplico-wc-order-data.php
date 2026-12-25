@@ -52,6 +52,13 @@ class Shiplico_WC_Order_Data {
 			$data['weightUnit'] = 'lbs' === $unit ? 'lb' : $unit;
 		}
 
+		// The official Colissimo plugin saves the point here.
+		$point = (string) $order->get_meta( '_lpc_meta_pickUpLocationId' );
+		if ( preg_match( '/^\d{6}$/', $point ) ) {
+			$data['pickupPoint']   = $point;
+			$data['pickupNetwork'] = 'colissimo';
+		}
+
 		return array_filter( $data, array( __CLASS__, 'is_filled' ) );
 	}
 
