@@ -26,3 +26,13 @@ Use one method only, or the orders arrive twice.
 - A shop in `https://`, to receive the tracking numbers
 
 The plugin works with the order tables of WooCommerce (HPOS) and with the block checkout.
+
+## Installation
+
+1. In Shiplico, click **Add a shop** and choose the source **CSV file**. This source receives the orders of the plugin.
+2. Open **API keys** and create a key.
+3. Download `shiplico-woocommerce.zip` from the [last release](https://github.com/Shiplico/shiplico-woocommerce/releases).
+4. In WordPress, open **Plugins > Add New Plugin > Upload Plugin**, choose the archive, then activate the plugin.
+5. Open **WooCommerce > Settings > Integrations > Shiplico**, give the address of the API and the key, then save.
+
+The plugin checks the key. It then asks Shiplico to send the tracking numbers to the shop.
