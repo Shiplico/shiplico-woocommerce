@@ -43,6 +43,11 @@ class Shiplico_WC_Tracking {
 			$order->add_meta_data( self::NUMBER, $number );
 			$order->save_meta_data();
 			self::announce( $order, $number, $parcel );
+		} elseif ( 'label.cancelled' === $event && $known ) {
+			$order->delete_meta_data_value( self::NUMBER, $number );
+			$order->save_meta_data();
+			/* translators: %s: tracking number. */
+			$order->add_order_note( sprintf( __( 'The label with the tracking number %s was cancelled in Shiplico.', 'shiplico-woocommerce' ), esc_html( $number ) ) );
 		}
 	}
 
