@@ -17,3 +17,12 @@ Shiplico can read the orders of a WooCommerce shop without a plugin, with a key 
 | Plan | All the plans | Pro, Business or Scale, because the plugin uses the API |
 
 Use one method only, or the orders arrive twice.
+
+## Requirements
+
+- WordPress 6.6 or later
+- WooCommerce 9.0 or later
+- PHP 7.4 or later
+- A shop in `https://`, to receive the tracking numbers
+
+The plugin works with the order tables of WooCommerce (HPOS) and with the block checkout.
