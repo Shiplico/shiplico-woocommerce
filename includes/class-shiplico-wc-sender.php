@@ -17,6 +17,9 @@ class Shiplico_WC_Sender {
 	/** The number of seconds before each new attempt. */
 	const DELAYS = array( 60, 300, 1800, 7200, 21600 );
 
+	/** The problems that the merchant already knows. */
+	const PROBLEMS = '_shiplico_problems';
+
 	/**
 	 * Listens to the orders.
 	 */
@@ -51,12 +54,14 @@ class Shiplico_WC_Sender {
 		}
 
 		try {
-			$api->send_order( (string) $order->get_id(), Shiplico_WC_Order_Data::build( $order ) );
+			$answer = $api->send_order( (string) $order->get_id(), Shiplico_WC_Order_Data::build( $order ) );
 		} catch ( Shiplico_WC_API_Exception $exception ) {
 			self::fail( $order, $exception, (int) $attempt );
 
 			return;
 		}
+
+		self::tell_problems( $order, $answer['problems'] ?? array() );
 	}
 
 	/**
@@ -90,5 +95,35 @@ class Shiplico_WC_Sender {
 
 		/* translators: %s: explanation of the error. */
 		$order->add_order_note( sprintf( __( 'The order did not reach Shiplico. %s', 'shiplico-woocommerce' ), $exception->getMessage() ) );
+	}
+
+	/**
+	 * Writes what stops the order in a private note, once for each list of problems.
+	 *
+	 * @param WC_Order                 $order    The order.
+	 * @param array<int, array<mixed>> $problems The problems given by Shiplico.
+	 */
+	private static function tell_problems( WC_Order $order, array $problems ): void {
+		$problems = array_filter(
+			$problems,
+			static function ( $problem ) {
+				return ! empty( $problem['blocking'] );
+			}
+		);
+		$codes    = implode( ',', array_column( $problems, 'code' ) );
+		if ( $codes === $order->get_meta( self::PROBLEMS ) ) {
+			return;
+		}
+
+		$order->update_meta_data( self::PROBLEMS, $codes );
+		$order->save_meta_data();
+		if ( $problems ) {
+			$lines = array( __( 'Shiplico needs a correction before the shipment:', 'shiplico-woocommerce' ) );
+			foreach ( $problems as $problem ) {
+				/* translators: 1: name of the field, 2: what the merchant must do. */
+				$lines[] = sprintf( __( '- %1$s: %2$s', 'shiplico-woocommerce' ), $problem['field'] ?? '', $problem['action'] ?? '' );
+			}
+			$order->add_order_note( esc_html( implode( "\n", $lines ) ) );
+		}
 	}
 }
