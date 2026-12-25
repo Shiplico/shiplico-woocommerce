@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: Shiplico\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T18:03:37+00:00\n"
+"POT-Creation-Date: 2026-12-25T18:23:50+00:00\n"
 "Project-Id-Version: Shiplico for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Shiplico/shiplico-woocommerce/issues\n"
 "X-Domain: shiplico-woocommerce\n"
@@ -39,16 +39,16 @@ msgstr ""
 msgid "https://github.com/Shiplico"
 msgstr ""
 
-#: includes/class-shiplico-wc-api.php:182
+#: includes/class-shiplico-wc-api.php:183
 msgid "The API key is missing, unknown or revoked."
 msgstr ""
 
-#: includes/class-shiplico-wc-api.php:184
+#: includes/class-shiplico-wc-api.php:185
 msgid "The plan of the shop does not include the API."
 msgstr ""
 
 #. translators: %d: HTTP status.
-#: includes/class-shiplico-wc-api.php:188
+#: includes/class-shiplico-wc-api.php:189
 #, php-format
 msgid "Shiplico answered with the status %d."
 msgstr ""
@@ -58,48 +58,36 @@ msgid "Sends the paid orders to Shiplico and writes the tracking numbers in them
 msgstr ""
 
 #: includes/class-shiplico-wc-integration.php:34
-msgid "Address of the API"
-msgstr ""
-
-#: includes/class-shiplico-wc-integration.php:36
-msgid "The address of Shiplico with \"api.\" in front of its name."
-msgstr ""
-
-#: includes/class-shiplico-wc-integration.php:40
 msgid "API key"
 msgstr ""
 
-#: includes/class-shiplico-wc-integration.php:42
+#: includes/class-shiplico-wc-integration.php:36
 msgid "In Shiplico, open \"API keys\" and create a key for this shop only."
 msgstr ""
 
-#: includes/class-shiplico-wc-integration.php:46
+#: includes/class-shiplico-wc-integration.php:40
 msgid "Tracking number"
 msgstr ""
 
-#: includes/class-shiplico-wc-integration.php:48
+#: includes/class-shiplico-wc-integration.php:42
 msgid "Send the tracking number to the buyer by email"
 msgstr ""
 
-#: includes/class-shiplico-wc-integration.php:49
+#: includes/class-shiplico-wc-integration.php:43
 msgid "Without this option, the number goes in a private note of the order."
 msgstr ""
 
-#: includes/class-shiplico-wc-integration.php:69
-msgid "The address of the API must start with https://."
-msgstr ""
-
-#: includes/class-shiplico-wc-integration.php:103
+#: includes/class-shiplico-wc-integration.php:77
 msgid "The orders go to Shiplico, but the tracking numbers do not come back: the address of the shop must start with https://."
 msgstr ""
 
 #. translators: %s: explanation of the error.
-#: includes/class-shiplico-wc-integration.php:110
+#: includes/class-shiplico-wc-integration.php:84
 #, php-format
 msgid "The connection to Shiplico does not work. %s"
 msgstr ""
 
-#: includes/class-shiplico-wc-integration.php:115
+#: includes/class-shiplico-wc-integration.php:89
 msgid "The shop is connected to Shiplico."
 msgstr ""
 
