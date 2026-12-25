@@ -48,5 +48,15 @@ add_action(
 		Shiplico_WC_Sender::init();
 		Shiplico_WC_Tracking::init();
 		Shiplico_WC_Webhook::init();
+
+		add_filter(
+			'woocommerce_integrations',
+			static function ( $integrations ) {
+				require_once __DIR__ . '/includes/class-shiplico-wc-integration.php';
+				$integrations[] = 'Shiplico_WC_Integration';
+
+				return $integrations;
+			}
+		);
 	}
 );
