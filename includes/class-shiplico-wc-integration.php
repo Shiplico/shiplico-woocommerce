@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Adds the page WooCommerce > Settings > Integrations > Shiplico.
+ * Adds the page WooCommerce > Settings > Integration > Shiplico.
  */
 class Shiplico_WC_Integration extends WC_Integration {
 

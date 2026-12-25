@@ -33,7 +33,7 @@ The plugin works with the order tables of WooCommerce (HPOS) and with the block 
 2. Open **API keys** and create a key.
 3. Download `shiplico-woocommerce.zip` from the [last release](https://github.com/Shiplico/shiplico-woocommerce/releases).
 4. In WordPress, open **Plugins > Add New Plugin > Upload Plugin**, choose the archive, then activate the plugin.
-5. Open **WooCommerce > Settings > Integrations > Shiplico**, paste the key, then save.
+5. Open **WooCommerce > Settings > Integration > Shiplico**, paste the key, then save.
 
 The plugin checks the key. It then asks Shiplico to send the tracking numbers to the shop.
 
