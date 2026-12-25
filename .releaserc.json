@@ -1,0 +1,50 @@
+{
+  "branches": [
+    "stable"
+  ],
+  "preset": "conventionalcommits",
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/changelog",
+      {
+        "changelogTitle": "# Changelog"
+      }
+    ],
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "sed -i 's/Version: .*/Version: ${nextRelease.version}/; s/Stable tag: .*/Stable tag: ${nextRelease.version}/' shiplico-woocommerce.php readme.txt && sed -i \"s/SHIPLICO_WC_VERSION', '.*'/SHIPLICO_WC_VERSION', '${nextRelease.version}'/\" shiplico-woocommerce.php uninstall.php"
+      }
+    ],
+    [
+      "@semantic-release/git",
+      {
+        "assets": [
+          "CHANGELOG.md",
+          "readme.txt",
+          "shiplico-woocommerce.php",
+          "uninstall.php"
+        ],
+        "message": "chore(release): ${nextRelease.version}"
+      }
+    ],
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "make zip"
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "assets": [
+          "shiplico-woocommerce.zip"
+        ],
+        "successComment": false,
+        "failComment": false
+      }
+    ]
+  ]
+}
