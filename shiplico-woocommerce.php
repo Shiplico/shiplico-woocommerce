@@ -22,3 +22,11 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'SHIPLICO_WC_VERSION', '0.1.0' );
+
+add_action(
+	'before_woocommerce_init',
+	static function () {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__ );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__ );
+	}
+);
