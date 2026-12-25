@@ -30,3 +30,14 @@ add_action(
 		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__ );
 	}
 );
+
+add_action(
+	'plugins_loaded',
+	static function () {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
+
+		require_once __DIR__ . '/includes/class-shiplico-wc-api-exception.php';
+	}
+);
