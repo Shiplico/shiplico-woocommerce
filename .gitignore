@@ -1,0 +1,5 @@
+/.cache/
+/.phpunit.result.cache
+/composer.lock
+/shiplico-woocommerce.zip
+/vendor/
