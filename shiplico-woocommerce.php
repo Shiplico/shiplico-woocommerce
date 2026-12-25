@@ -60,3 +60,13 @@ add_action(
 		);
 	}
 );
+
+add_filter(
+	'plugin_action_links_' . plugin_basename( __FILE__ ),
+	static function ( $links ) {
+		$url = admin_url( 'admin.php?page=wc-settings&tab=integration&section=shiplico' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'shiplico-woocommerce' ) . '</a>' );
+
+		return $links;
+	}
+);
