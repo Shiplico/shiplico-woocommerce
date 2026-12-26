@@ -59,6 +59,8 @@ class DeliveryModesTest extends ShopTestCase {
 	 */
 	private function rates( string $country, string $weight = '0.4', int $quantity = 1 ): array {
 		WC()->cart->empty_cart();
+		// WooCommerce 9.0 keeps the old rates when no shipping method is left.
+		WC()->shipping()->reset_shipping();
 		WC()->customer->set_shipping_location( $country );
 		WC()->customer->set_billing_location( $country );
 		WC()->cart->add_to_cart( $this->create_product( $weight )->get_id(), $quantity );
