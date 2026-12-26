@@ -41,27 +41,30 @@ class IntegrationTest extends ShopTestCase {
 	}
 
 	public function test_connects_the_shop() {
+		$this->will_answer( 200, array( 'member' => array() ) );
 		$this->will_answer( 201, self::ENDPOINT );
 		$integration = $this->save();
 
 		$this->assertSame( array(), $integration->get_errors() );
-		$this->assertSame( Shiplico_WC_API::URL . '/webhook-endpoints', $this->calls[0]['url'] );
+		$this->assertSame( Shiplico_WC_API::URL . '/delivery-modes', $this->calls[0]['url'] );
+		$this->assertSame( Shiplico_WC_API::URL . '/webhook-endpoints', $this->calls[1]['url'] );
 		$this->assertSame(
 			array(
 				'url'    => Shiplico_WC_Webhook::url(),
-				'events' => array( 'label.created', 'label.cancelled' ),
+				'events' => array( 'label.created', 'label.cancelled', 'delivery_modes.updated' ),
 			),
-			$this->calls[0]['body']
+			$this->calls[1]['body']
 		);
 		$this->assertSame( self::ENDPOINT, get_option( Shiplico_WC_Webhook::OPTION ) );
 	}
 
 	public function test_keeps_the_address_that_exists() {
 		update_option( Shiplico_WC_Webhook::OPTION, self::ENDPOINT );
+		$this->will_answer( 200 );
 		$this->will_answer( 200, array( 'id' => self::ENDPOINT['id'] ) );
 		$this->save();
 
-		$this->assertSame( array( 'PUT' ), array_column( $this->calls, 'method' ) );
+		$this->assertSame( array( 'GET', 'PUT' ), array_column( $this->calls, 'method' ) );
 		$this->assertSame( self::ENDPOINT, get_option( Shiplico_WC_Webhook::OPTION ) );
 	}
 
@@ -73,11 +76,12 @@ class IntegrationTest extends ShopTestCase {
 				'secret' => 'whsec_old',
 			)
 		);
+		$this->will_answer( 200 );
 		$this->will_answer( 404 );
 		$this->will_answer( 201, self::ENDPOINT );
 		$this->save();
 
-		$this->assertSame( array( 'PUT', 'POST' ), array_column( $this->calls, 'method' ) );
+		$this->assertSame( array( 'GET', 'PUT', 'POST' ), array_column( $this->calls, 'method' ) );
 		$this->assertSame( self::ENDPOINT, get_option( Shiplico_WC_Webhook::OPTION ) );
 	}
 
