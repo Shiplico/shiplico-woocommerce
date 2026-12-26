@@ -59,22 +59,12 @@ class Shiplico_WC_Tracking {
 	 * @param array<string, mixed> $parcel The parcel.
 	 */
 	private static function announce( WC_Order $order, string $number, array $parcel ): void {
-		$carriers = array(
-			'chronopost'    => 'Chronopost',
-			'colissimo'     => 'Colissimo',
-			'dhl_express'   => 'DHL Express',
-			'dpd'           => 'DPD',
-			'fedex'         => 'FedEx',
-			'gls'           => 'GLS',
-			'mondial_relay' => 'Mondial Relay',
-			'ups'           => 'UPS',
-		);
-		$carrier  = (string) ( $parcel['carrier'] ?? '' );
-		$url      = (string) ( $parcel['trackingPage'] ?? $parcel['trackingUrl'] ?? '' );
-		$note     = sprintf(
+		$carrier = (string) ( $parcel['carrierName'] ?? '' );
+		$url     = (string) ( $parcel['trackingPage'] ?? $parcel['trackingUrl'] ?? '' );
+		$note    = sprintf(
 			/* translators: 1: carrier, 2: tracking number, 3: address of the tracking page. */
 			__( 'Your parcel leaves with %1$s. Tracking number: %2$s. %3$s', 'shiplico-woocommerce' ),
-			esc_html( $carriers[ $carrier ] ?? $carrier ),
+			esc_html( $carrier ),
 			esc_html( $number ),
 			esc_url( $url )
 		);
