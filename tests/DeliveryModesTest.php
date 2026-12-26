@@ -57,11 +57,11 @@ class DeliveryModesTest extends ShopTestCase {
 	/**
 	 * @return array<string, WC_Shipping_Rate> by name
 	 */
-	private function rates( string $country, string $weight = '0.4', int $quantity = 1 ): array {
+	private function rates( string $country, string $weight = '0.4', int $quantity = 1, string $postcode = '' ): array {
 		WC()->cart->empty_cart();
 		// WooCommerce 9.0 keeps the old rates when no shipping method is left.
 		WC()->shipping()->reset_shipping();
-		WC()->customer->set_shipping_location( $country );
+		WC()->customer->set_shipping_location( $country, '', $postcode );
 		WC()->customer->set_billing_location( $country );
 		WC()->cart->add_to_cart( $this->create_product( $weight )->get_id(), $quantity );
 		WC()->cart->calculate_totals();
@@ -96,6 +96,19 @@ class DeliveryModesTest extends ShopTestCase {
 		$this->assertSame( '9.00', $this->price( $this->rates( 'BE' )['Express delivery'] ) );
 		$this->assertSame( array(), $this->rates( 'BE', '6' ) );
 		$this->assertSame( array(), $this->rates( 'DE' ) );
+	}
+
+	public function test_an_overseas_postcode_has_its_own_price() {
+		$overseas = array(
+			'country'   => 'RE',
+			'maxWeight' => 30000,
+			'amount'    => 1202,
+		);
+		$this->offer( array( 'prices' => array_merge( self::MODE['prices'], array( $overseas ) ) ) + self::MODE );
+
+		$this->assertSame( '12.02', $this->price( $this->rates( 'FR', '0.4', 1, '97400' )['Express delivery'] ) );
+		$this->assertSame( array(), $this->rates( 'FR', '0.4', 1, '97200' ) );
+		$this->assertSame( '5.49', $this->price( $this->rates( 'FR', '0.4', 1, '75001' )['Express delivery'] ) );
 	}
 
 	public function test_the_delivery_is_free_from_an_amount() {
