@@ -18,11 +18,12 @@ Shiplico checks your orders before you ship them, then creates the labels of you
 * If an order has a problem, such as a missing phone number, the plugin writes it in a private note.
 * When the label is created, the tracking number arrives in the order. You choose whether the buyer receives it by email.
 * The delivery modes that you create in Shiplico appear at the checkout, with a price for each country and each weight.
+* For a delivery to a pickup point, the buyer chooses the point on a map after the payment.
 * The pickup points of the official Colissimo plugin are sent. A filter adds the points of the other plugins.
 
 You need a Shiplico account with the API. The Pro, Business and Scale plans include the API.
 
-= External service =
+= External services =
 
 The plugin sends data to Shiplico, at the address that you give in the settings.
 
@@ -31,7 +32,15 @@ The plugin sends data to Shiplico, at the address that you give in the settings.
 
 * Once a day and after a change of the delivery modes: a request without any data of the shop or of the buyers, to read the modes.
 
+* When a buyer opens the page of an order with a delivery to a pickup point: the delivery mode, the country, the postal code, the city and the weight.
+
 Nothing is sent before you save an API key.
+
+The map of the pickup points loads its images from OpenStreetMap, which receives the IP address of the buyer. See the [privacy policy](https://osmfoundation.org/wiki/Privacy_Policy) and the [terms of the images](https://operations.osmfoundation.org/policies/tiles/) of OpenStreetMap. A filter chooses another provider.
+
+= Library =
+
+The map uses [Leaflet](https://leafletjs.com) 1.9.4, under the BSD 2-Clause license.
 
 == Installation ==
 
