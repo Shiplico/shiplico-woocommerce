@@ -18,7 +18,7 @@ class Shiplico_WC_Integration extends WC_Integration {
 	public function __construct() {
 		$this->id                 = 'shiplico';
 		$this->method_title       = 'Shiplico';
-		$this->method_description = __( 'Sends the paid orders to Shiplico and writes the tracking numbers in them. In Shiplico, choose the source "CSV file" for this shop, so the orders do not arrive twice.', 'shiplico-woocommerce' );
+		$this->method_description = __( 'Sends the paid orders to Shiplico, writes the tracking numbers in them and shows your delivery modes at the checkout. In Shiplico, choose the source "CSV file" for this shop, so the orders do not arrive twice.', 'shiplico-woocommerce' );
 		$this->init_form_fields();
 		$this->init_settings();
 
@@ -67,13 +67,15 @@ class Shiplico_WC_Integration extends WC_Integration {
 	private function connect(): void {
 		$api = Shiplico_WC_API::from_settings();
 		if ( ! $api ) {
+			Shiplico_WC_Delivery_Modes::forget();
+
 			return;
 		}
 
 		try {
+			Shiplico_WC_Delivery_Modes::refresh( $api );
 			$url = Shiplico_WC_Webhook::url();
 			if ( 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) ) {
-				$api->check();
 				$this->add_error( __( 'The orders go to Shiplico, but the tracking numbers do not come back: the address of the shop must start with https://.', 'shiplico-woocommerce' ) );
 
 				return;
