@@ -43,6 +43,7 @@ class WebhookTest extends ShopTestCase {
 					),
 					'parcel'         => 'K7M2PQ9XWA',
 					'carrier'        => 'ups',
+					'carrierName'    => 'UPS',
 					'trackingNumber' => '1Z999AA10123456784',
 					'trackingUrl'    => 'https://www.ups.com/track?tracknum=1Z999AA10123456784',
 					'trackingPage'   => null,
