@@ -11,6 +11,11 @@ class OrderDataTest extends ShopTestCase {
 		update_option( 'woocommerce_weight_unit', 'lbs' );
 		$order = $this->create_order( array( array( $this->create_product( '1.2' ), 2 ), array( $this->create_product( '0.4' ), 1 ) ) );
 
+		$data = Shiplico_WC_Order_Data::build( $order );
+		$this->assertSame( array( 2, 1 ), array_column( $data['articles'], 'quantity' ) );
+		$this->assertSame( array( 544, 181 ), array_column( $data['articles'], 'weight' ) );
+		unset( $data['articles'], $data['currency'], $data['shippingPrice'] );
+
 		$this->assertSame(
 			array(
 				'reference'    => $order->get_order_number(),
@@ -29,8 +34,27 @@ class OrderDataTest extends ShopTestCase {
 				'weight'       => '2.8',
 				'weightUnit'   => 'lb',
 			),
-			Shiplico_WC_Order_Data::build( $order )
+			$data
 		);
+	}
+
+	public function test_describes_the_articles_for_customs() {
+		$product = $this->create_product( '1' );
+		$product->set_name( 'Soap' );
+		$product->set_sku( 'SOAP' );
+		$product->save();
+		$order = $this->create_order( array( array( $product, 2 ), array( $this->create_product( '', true ), 1 ) ) );
+		$item  = current( $order->get_items() );
+		$item->set_subtotal( '15' );
+		$item->set_total( '13' );
+		$item->save();
+		$order->set_currency( 'EUR' );
+		$order->set_shipping_total( '12.9' );
+		$data = Shiplico_WC_Order_Data::build( $order );
+
+		$this->assertCount( 1, $data['articles'] );
+		$this->assertSame( array( 'Soap', 2, 650, 'SOAP' ), array( $data['articles'][0]['name'], $data['articles'][0]['quantity'], $data['articles'][0]['unitPrice'], $data['articles'][0]['reference'] ) );
+		$this->assertSame( array( 'EUR', 1290 ), array( $data['currency'], $data['shippingPrice'] ) );
 	}
 
 	public function test_never_invents_a_weight() {
