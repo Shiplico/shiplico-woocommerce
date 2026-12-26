@@ -4,6 +4,7 @@
  * The element has these attributes:
  * - data-shiplico-pickup-point: the address that gives the points (GET) and saves the choice (POST);
  * - data-texts: the texts, in JSON;
+ * - data-headers: more HTTP headers, in JSON, if the address needs them;
  * - data-tiles and data-attribution: another map than the one of OpenStreetMap, if needed.
  *
  * The same file is in each module of Shiplico.
@@ -45,6 +46,7 @@
 	function mount(root) {
 		var url = root.getAttribute('data-shiplico-pickup-point');
 		var texts = JSON.parse(root.getAttribute('data-texts'));
+		var headers = Object.assign({ Accept: 'application/json' }, JSON.parse(root.getAttribute('data-headers') || '{}'));
 		var id = 'shiplico-pickup-' + ++count;
 		var state = null;
 		var selected = null;
@@ -53,7 +55,7 @@
 
 		function find(postalCode) {
 			return call(postalCode ? url + (url.indexOf('?') < 0 ? '?' : '&') + 'postalCode=' + encodeURIComponent(postalCode) : url, {
-				headers: { Accept: 'application/json' }
+				headers: headers
 			});
 		}
 
@@ -99,7 +101,7 @@
 		function save() {
 			run(call(url, {
 				method: 'POST',
-				headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+				headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
 				body: JSON.stringify({ point: selected, postalCode: state.postalCode })
 			}).then(function (answer) {
 				state.chosen = answer.chosen;
@@ -266,7 +268,16 @@
 			});
 		}
 
-		start(1);
+		// The page can hold several closed orders, so an order that nobody opens asks for nothing.
+		var observer = new IntersectionObserver(function (entries) {
+			if (entries.some(function (entry) {
+				return entry.isIntersecting;
+			})) {
+				observer.disconnect();
+				start(1);
+			}
+		}, { rootMargin: '100%' });
+		observer.observe(root.parentElement);
 	}
 
 	function mountAll() {
