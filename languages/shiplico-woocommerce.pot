@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T18:06:39+00:00\n"
+"POT-Creation-Date: 2026-12-26T22:00:24+00:00\n"
 "Project-Id-Version: Shiplico for WooCommerce 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
+"Report-Msgid-Bugs-To: https://github.com/Shiplico/shiplico-woocommerce/issues\n"
 "X-Domain: shiplico-woocommerce\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -39,16 +39,16 @@ msgstr ""
 msgid "https://github.com/Shiplico"
 msgstr ""
 
-#: includes/class-shiplico-wc-api.php:185
+#: includes/class-shiplico-wc-api.php:198
 msgid "The API key is missing, unknown or revoked."
 msgstr ""
 
-#: includes/class-shiplico-wc-api.php:187
+#: includes/class-shiplico-wc-api.php:200
 msgid "The plan of the shop does not include the API."
 msgstr ""
 
 #. translators: %d: HTTP status.
-#: includes/class-shiplico-wc-api.php:191
+#: includes/class-shiplico-wc-api.php:204
 #, php-format
 msgid "Shiplico answered with the status %d."
 msgstr ""
@@ -91,22 +91,74 @@ msgstr ""
 msgid "The shop is connected to Shiplico."
 msgstr ""
 
-#: includes/class-shiplico-wc-sender.php:81
+#: includes/class-shiplico-wc-pickup-points.php:103
+msgid "Pickup point:"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:298
+msgid "Your pickup point"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:299
+msgid "Choose where you want to collect your parcel."
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:300
+msgid "Postal code"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:301
+msgid "Search"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:302
+msgid "Map of the pickup points"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:303
+msgid "Pickup points"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:304
+msgid "No pickup point is open here. Try another postal code."
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:305
+msgid "Use this point"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:306
+msgid "Your parcel goes to this point"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:307
+msgid "Change the point"
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:308
+msgid "Your parcel is already being prepared, so the point cannot change. Contact the shop."
+msgstr ""
+
+#: includes/class-shiplico-wc-pickup-points.php:309
+msgid "The pickup points are not available. Try again in a few minutes."
+msgstr ""
+
+#: includes/class-shiplico-wc-sender.php:110
 msgid "Send to Shiplico"
 msgstr ""
 
 #. translators: %s: explanation of the error.
-#: includes/class-shiplico-wc-sender.php:117
+#: includes/class-shiplico-wc-sender.php:146
 #, php-format
 msgid "The order did not reach Shiplico. %s"
 msgstr ""
 
-#: includes/class-shiplico-wc-sender.php:141
+#: includes/class-shiplico-wc-sender.php:170
 msgid "Shiplico needs a correction before the shipment:"
 msgstr ""
 
 #. translators: 1: name of the field, 2: what the merchant must do.
-#: includes/class-shiplico-wc-sender.php:144
+#: includes/class-shiplico-wc-sender.php:173
 #, php-format
 msgid "- %1$s: %2$s"
 msgstr ""
@@ -127,6 +179,6 @@ msgstr ""
 msgid "Your parcel leaves with %1$s. Tracking number: %2$s. %3$s"
 msgstr ""
 
-#: shiplico-woocommerce.php:77
+#: shiplico-woocommerce.php:79
 msgid "Settings"
 msgstr ""
