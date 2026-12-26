@@ -54,6 +54,17 @@ class Shiplico_WC_API {
 	}
 
 	/**
+	 * Reads the delivery modes that the merchant offers.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 *
+	 * @throws Shiplico_WC_API_Exception When the key does not work.
+	 */
+	public function delivery_modes(): array {
+		return $this->request( 'GET', 'delivery-modes' )['member'] ?? array();
+	}
+
+	/**
 	 * Creates an address that receives the events. Only this answer contains the secret.
 	 *
 	 * @param string   $url    The address.
@@ -105,15 +116,6 @@ class Shiplico_WC_API {
 	 */
 	public function delete_webhook( string $id ): void {
 		$this->request( 'DELETE', 'webhook-endpoints/' . rawurlencode( $id ) );
-	}
-
-	/**
-	 * Checks that the key opens a shop.
-	 *
-	 * @throws Shiplico_WC_API_Exception When the key does not work.
-	 */
-	public function check(): void {
-		$this->request( 'GET', 'webhook-endpoints' );
 	}
 
 	/**
