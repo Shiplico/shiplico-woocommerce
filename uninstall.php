@@ -22,5 +22,6 @@ if ( $shiplico_api && ! empty( $shiplico_webhook['id'] ) ) {
 	}
 }
 
+delete_option( 'shiplico_delivery_modes' );
 delete_option( 'shiplico_webhook' );
 delete_option( 'woocommerce_shiplico_settings' );
