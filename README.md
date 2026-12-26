@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Shiplico/shiplico-woocommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-woocommerce/actions/workflows/ci.yml)
 
-This WordPress plugin sends the paid orders of a WooCommerce shop to [Shiplico](https://github.com/Shiplico), writes the tracking numbers in them and shows the delivery modes of Shiplico at the checkout.
+This WordPress plugin sends the paid orders of a WooCommerce shop to [Shiplico](https://github.com/Shiplico), writes the tracking numbers in them, shows the delivery modes of Shiplico at the checkout and lets the buyer choose a pickup point.
 
 ## Do I need this plugin?
 
@@ -12,7 +12,7 @@ Shiplico can read the orders of a WooCommerce shop without a plugin, with a key 
 |---|---|---|
 | Orders | You click **Read the orders** | They arrive when they are paid |
 | Problems of an order | In Shiplico | In Shiplico and in a note of the order |
-| Pickup points | Not read | Colissimo, and the other plugins with a filter |
+| Pickup points | Not read | The buyer chooses the point on a map after the payment |
 | Tracking number | In a note of the order | In a note of the order |
 | Delivery modes at the checkout | You create them in WooCommerce | They come from Shiplico, with their prices |
 | Plan | All the plans | Pro, Business or Scale, because the plugin uses the API |
@@ -64,7 +64,26 @@ The shop keeps a copy of the modes, so the checkout works when Shiplico does not
 
 ## Pickup points
 
-The plugin reads the points of the official Colissimo plugin. For another plugin, add the point with the `shiplico_order_data` filter:
+The buyer chooses the point after the payment, in a list and on a map. The block appears in the page that thanks the buyer and in the page of the order in the account. To use it:
+
+1. In Shiplico, select a carrier with pickup points under **Carriers**: Mondial Relay, Chronopost or GLS.
+2. In WooCommerce, create a shipping method, for example "Pickup point".
+3. In Shiplico, create a delivery rule that links the name of this method to the service with pickup points.
+
+The block appears only for the orders whose rule goes to a pickup point. The buyer can search with another postal code, and can change the point until you create the label or put the order in a batch. The merchant sees the point in the order.
+
+The map comes from [OpenStreetMap](https://www.openstreetmap.org/copyright) and needs no key. OpenStreetMap receives the IP address of the buyer, so name it in the privacy policy of the shop. OpenStreetMap can block a shop with a lot of visits: such a shop chooses another provider with a filter:
+
+```php
+add_filter( 'shiplico_pickup_map', function (): array {
+	return array(
+		'tiles'       => 'https://maps.example.com/{z}/{x}/{y}.png',
+		'attribution' => '&copy; My provider',
+	);
+} );
+```
+
+The plugin also reads the points of the official Colissimo plugin, and the block does not appear for them. For another plugin, add the point with the `shiplico_order_data` filter:
 
 ```php
 add_filter( 'shiplico_order_data', function ( array $data, WC_Order $order ): array {
