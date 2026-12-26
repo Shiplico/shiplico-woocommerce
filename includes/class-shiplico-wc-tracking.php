@@ -60,9 +60,12 @@ class Shiplico_WC_Tracking {
 	 */
 	private static function announce( WC_Order $order, string $number, array $parcel ): void {
 		$carriers = array(
+			'chronopost'    => 'Chronopost',
 			'colissimo'     => 'Colissimo',
 			'dhl_express'   => 'DHL Express',
+			'dpd'           => 'DPD',
 			'fedex'         => 'FedEx',
+			'gls'           => 'GLS',
 			'mondial_relay' => 'Mondial Relay',
 			'ups'           => 'UPS',
 		);
