@@ -118,7 +118,7 @@ msgid "The label with the tracking number %s was cancelled in Shiplico."
 msgstr ""
 
 #. translators: 1: carrier, 2: tracking number, 3: address of the tracking page.
-#: includes/class-shiplico-wc-tracking.php:73
+#: includes/class-shiplico-wc-tracking.php:66
 #, php-format
 msgid "Your parcel leaves with %1$s. Tracking number: %2$s. %3$s"
 msgstr ""
