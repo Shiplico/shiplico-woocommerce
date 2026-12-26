@@ -65,6 +65,19 @@ class Shiplico_WC_API {
 	}
 
 	/**
+	 * Finds the pickup points near a buyer.
+	 *
+	 * @param array<string, string|int> $criteria The delivery mode, the country, the postal code, the city and the weight in grams.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 *
+	 * @throws Shiplico_WC_API_Exception When the carrier does not answer, or when the delivery mode has no pickup points.
+	 */
+	public function pickup_points( array $criteria ): array {
+		return $this->request( 'GET', 'pickup-points?' . http_build_query( $criteria, '', '&', PHP_QUERY_RFC3986 ) )['member'] ?? array();
+	}
+
+	/**
 	 * Creates an address that receives the events. Only this answer contains the secret.
 	 *
 	 * @param string   $url    The address.
