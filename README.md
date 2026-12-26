@@ -60,7 +60,7 @@ add_filter( 'shiplico_order_data', function ( array $data, WC_Order $order ): ar
 }, 10, 2 );
 ```
 
-`pickupPoint` has six digits. `pickupNetwork` is `colissimo` or `mondial_relay`. The filter can change every field of the order. The page "API" of the Shiplico documentation lists the fields.
+`pickupPoint` is the complete number, with its letters and leading zeros. `pickupNetwork` is `colissimo`, `mondial_relay`, `gls`, `dpd` or `chronopost`. The filter can change every field of the order. The page "API" of the Shiplico documentation lists the fields.
 
 ## Uninstallation
 
