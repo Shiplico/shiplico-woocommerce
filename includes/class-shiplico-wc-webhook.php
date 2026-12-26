@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Shiplico_WC_Webhook {
 
-	const EVENTS = array( 'label.created', 'label.cancelled' );
+	const EVENTS = array( 'label.created', 'label.cancelled', Shiplico_WC_Delivery_Modes::EVENT );
 
 	/** The option that holds the identifier and the secret of the address. */
 	const OPTION = 'shiplico_webhook';
@@ -86,8 +86,10 @@ class Shiplico_WC_Webhook {
 		$message = json_decode( $request->get_body(), true );
 		$event   = $message['type'] ?? null;
 		$parcel  = $message['data'] ?? array();
-		// The number of a specimen does not exist at the carrier.
-		if ( in_array( $event, self::EVENTS, true ) && empty( $parcel['simulated'] ) && empty( $parcel['isReturn'] ) ) {
+		if ( Shiplico_WC_Delivery_Modes::EVENT === $event ) {
+			as_enqueue_async_action( Shiplico_WC_Delivery_Modes::ACTION, array(), 'shiplico' );
+			// The number of a specimen does not exist at the carrier.
+		} elseif ( in_array( $event, self::EVENTS, true ) && empty( $parcel['simulated'] ) && empty( $parcel['isReturn'] ) ) {
 			as_enqueue_async_action( Shiplico_WC_Tracking::ACTION, array( $event, $parcel ), 'shiplico' );
 		}
 
