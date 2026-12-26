@@ -1,0 +1,143 @@
+.shiplico-pickup {
+	--shiplico-accent: #1d4ed8;
+	--shiplico-border: color-mix(in srgb, currentcolor 22%, transparent);
+	display: grid;
+	gap: 1rem;
+	margin: 2rem 0;
+	padding: 1.25rem;
+	border: 1px solid var(--shiplico-border);
+	border-radius: 12px;
+}
+.shiplico-pickup[hidden] {
+	display: none;
+}
+.shiplico-pickup[aria-busy] {
+	opacity: 0.6;
+}
+.shiplico-pickup .shiplico-pickup__title {
+	margin: 0;
+	font-size: 1.25rem;
+}
+.shiplico-pickup p {
+	margin: 0;
+}
+.shiplico-pickup__error {
+	padding: 0.75rem 1rem;
+	border-left: 4px solid #b91c1c;
+	background: color-mix(in srgb, #b91c1c 10%, transparent);
+}
+.shiplico-pickup__empty {
+	padding: 0.75rem 1rem;
+	border-left: 4px solid var(--shiplico-border);
+}
+.shiplico-pickup__chosen {
+	display: grid;
+	gap: 0.25rem;
+	padding: 0.75rem 1rem;
+	border-left: 4px solid #15803d;
+	background: color-mix(in srgb, #15803d 10%, transparent);
+}
+.shiplico-pickup__search {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+.shiplico-pickup__search input {
+	width: 9rem;
+	min-height: 2.75rem;
+	padding: 0 0.75rem;
+	border: 1px solid var(--shiplico-border);
+	border-radius: 8px;
+	font: inherit;
+}
+.shiplico-pickup__button {
+	justify-self: start;
+	min-height: 2.75rem;
+	padding: 0 1.25rem;
+	border: 1px solid var(--shiplico-accent);
+	border-radius: 8px;
+	background: transparent;
+	color: var(--shiplico-accent);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.shiplico-pickup__button.shiplico-pickup__save {
+	background: var(--shiplico-accent);
+	color: #fff;
+}
+.shiplico-pickup__button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+.shiplico-pickup__choice {
+	display: grid;
+	gap: 1rem;
+}
+.shiplico-pickup .shiplico-pickup__points {
+	display: grid;
+	align-content: start;
+	gap: 0.5rem;
+	min-width: 0;
+	max-height: 24rem;
+	margin: 0;
+	padding: 2px;
+	overflow-y: auto;
+	border: 0;
+}
+.shiplico-pickup__points legend {
+	margin-bottom: 0.5rem;
+	padding: 0;
+	font-size: 1rem;
+	font-weight: 600;
+}
+.shiplico-pickup .shiplico-pickup__point {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0.75rem;
+	border: 1px solid var(--shiplico-border);
+	border-radius: 8px;
+	cursor: pointer;
+}
+.shiplico-pickup__point:has(input:checked) {
+	border-color: var(--shiplico-accent);
+	box-shadow: inset 0 0 0 1px var(--shiplico-accent);
+}
+.shiplico-pickup__point span,
+.shiplico-pickup__point small {
+	display: block;
+}
+.shiplico-pickup__map {
+	z-index: 0;
+	height: 24rem;
+	border-radius: 8px;
+}
+.shiplico-pickup__marker::before {
+	position: absolute;
+	inset: 0;
+	border: 3px solid #fff;
+	border-radius: 50% 50% 50% 0;
+	background: var(--shiplico-accent);
+	box-shadow: 0 1px 5px rgb(0 0 0 / 45%);
+	content: "";
+	transform: rotate(-45deg);
+}
+.shiplico-pickup__marker::after {
+	position: absolute;
+	inset: 10px;
+	border-radius: 50%;
+	background: #fff;
+	content: "";
+}
+.shiplico-pickup__marker.is-selected::before {
+	background: #15803d;
+	transform: rotate(-45deg) scale(1.3);
+}
+@media (min-width: 48rem) {
+	.shiplico-pickup__choice.has-map {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	}
+}
