@@ -8,7 +8,7 @@ Stable tag: 0.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Sends the paid orders to Shiplico and writes the tracking numbers in them.
+Sends the paid orders to Shiplico, writes the tracking numbers in them and shows your delivery modes at the checkout.
 
 == Description ==
 
@@ -17,6 +17,7 @@ Shiplico checks your orders before you ship them, then creates the labels of you
 * An order goes to Shiplico when it is paid. The checkout never waits for Shiplico.
 * If an order has a problem, such as a missing phone number, the plugin writes it in a private note.
 * When the label is created, the tracking number arrives in the order. You choose whether the buyer receives it by email.
+* The delivery modes that you create in Shiplico appear at the checkout, with a price for each country and each weight.
 * The pickup points of the official Colissimo plugin are sent. A filter adds the points of the other plugins.
 
 You need a Shiplico account with the API. The Pro, Business and Scale plans include the API.
@@ -27,6 +28,8 @@ The plugin sends data to Shiplico, at the address that you give in the settings.
 
 * When an order is paid or changed: its number, its date, its delivery mode, its weight, its pickup point, and the name, address, phone number and email address of the buyer.
 * When you save the settings: the address of your shop that receives the tracking numbers.
+
+* Once a day and after a change of the delivery modes: a request without any data of the shop or of the buyers, to read the modes.
 
 Nothing is sent before you save an API key.
 
@@ -55,7 +58,11 @@ A product of the order has no weight. The plugin never invents a weight.
 
 = What happens if Shiplico does not answer? =
 
-The plugin tries again five times during about nine hours. It then writes a private note in the order.
+The checkout keeps the last delivery modes that it read. For an order, the plugin tries again five times during about nine hours, then writes a private note.
+
+= Do the prices of the delivery modes include the tax? =
+
+Yes. The plugin calculates the part without tax with the shipping tax rates of the shop.
 
 == Changelog ==
 
