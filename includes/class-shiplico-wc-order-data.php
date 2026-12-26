@@ -61,6 +61,11 @@ class Shiplico_WC_Order_Data {
 			$data['pickupPoint']   = $point;
 			$data['pickupNetwork'] = 'colissimo';
 		}
+		$choice = Shiplico_WC_Pickup_Points::choice( $order );
+		if ( $choice ) {
+			$data['pickupPoint']   = $choice['point'];
+			$data['pickupNetwork'] = $choice['network'];
+		}
 
 		/**
 		 * Changes the order before it goes to Shiplico, for example to add the pickup point of another plugin.
