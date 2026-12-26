@@ -26,7 +26,7 @@ You need a Shiplico account with the API. The Pro, Business and Scale plans incl
 
 The plugin sends data to Shiplico, at the address that you give in the settings.
 
-* When an order is paid or changed: its number, its date, its delivery mode, its weight, its pickup point, and the name, address, phone number and email address of the buyer.
+* When an order is paid or changed: its number, its date, its delivery mode, its weight, its pickup point, its products with their prices, and the name, address, phone number and email address of the buyer.
 * When you save the settings: the address of your shop that receives the tracking numbers.
 
 * Once a day and after a change of the delivery modes: a request without any data of the shop or of the buyers, to read the modes.

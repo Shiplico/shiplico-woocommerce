@@ -48,6 +48,8 @@ The plugin checks the key. It then asks Shiplico to send the tracking numbers to
 
 Downloads and local pickups are not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop.
 
+For a parcel that needs a customs declaration, the plugin also sends the products and their prices without the taxes. You type the customs code and the country of origin once for each product in Shiplico.
+
 ## Delivery modes
 
 In Shiplico, open **Delivery modes**, create a mode and offer it to the buyers. The plugin shows it at the checkout:
