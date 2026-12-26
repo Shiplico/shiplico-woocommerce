@@ -42,11 +42,13 @@ add_action(
 		require_once __DIR__ . '/includes/class-shiplico-wc-api.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-delivery-modes.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-order-data.php';
+		require_once __DIR__ . '/includes/class-shiplico-wc-pickup-points.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-sender.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-tracking.php';
 		require_once __DIR__ . '/includes/class-shiplico-wc-webhook.php';
 
 		Shiplico_WC_Delivery_Modes::init();
+		Shiplico_WC_Pickup_Points::init();
 		Shiplico_WC_Sender::init();
 		Shiplico_WC_Tracking::init();
 		Shiplico_WC_Webhook::init();
