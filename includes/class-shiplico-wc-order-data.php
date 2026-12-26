@@ -40,10 +40,13 @@ class Shiplico_WC_Order_Data {
 		$weight  = self::weight( $order );
 		$date    = $order->get_date_created();
 		$data    = array(
-			'reference'    => (string) $order->get_order_number(),
-			'deliveryMode' => $method ? $method->get_method_title() : '',
-			'recipient'    => self::recipient( $order ),
-			'placedAt'     => $date ? $date->date( DATE_ATOM ) : null,
+			'reference'     => (string) $order->get_order_number(),
+			'deliveryMode'  => $method ? $method->get_method_title() : '',
+			'recipient'     => self::recipient( $order ),
+			'placedAt'      => $date ? $date->date( DATE_ATOM ) : null,
+			'articles'      => self::articles( $order ),
+			'currency'      => $order->get_currency(),
+			'shippingPrice' => self::cents( (float) $order->get_shipping_total() ),
 		);
 
 		if ( null !== $weight ) {
@@ -97,6 +100,45 @@ class Shiplico_WC_Order_Data {
 			),
 			array( __CLASS__, 'is_filled' )
 		);
+	}
+
+	/**
+	 * Describes the articles for the customs declaration, with their price after the discounts and without the taxes.
+	 *
+	 * @param WC_Order $order The order.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function articles( WC_Order $order ): array {
+		$articles = array();
+		foreach ( $order->get_items() as $id => $item ) {
+			$product  = $item instanceof WC_Order_Item_Product ? $item->get_product() : null;
+			$quantity = $item->get_quantity() + $order->get_qty_refunded_for_item( $id );
+			if ( $quantity <= 0 || ( $product && ! $product->needs_shipping() ) ) {
+				continue;
+			}
+			$articles[] = array_filter(
+				array(
+					'name'      => mb_substr( $item->get_name(), 0, 255 ),
+					'quantity'  => $quantity,
+					'unitPrice' => self::cents( (float) $order->get_item_total( $item, false, false ) ),
+					'reference' => $product ? mb_substr( $product->get_sku(), 0, 190 ) : '',
+					'weight'    => $product && (float) $product->get_weight() > 0 ? max( 1, (int) round( wc_get_weight( (float) $product->get_weight(), 'g' ) ) ) : null,
+				),
+				array( __CLASS__, 'is_filled' )
+			);
+		}
+
+		return $articles;
+	}
+
+	/**
+	 * Gives a price in cents.
+	 *
+	 * @param float $amount The price.
+	 */
+	private static function cents( float $amount ): int {
+		return max( 0, (int) round( $amount * 100 ) );
 	}
 
 	/**
