@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Shiplico/shiplico-woocommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-woocommerce/actions/workflows/ci.yml)
 
-This WordPress plugin sends the paid orders of a WooCommerce shop to [Shiplico](https://github.com/Shiplico) and writes the tracking numbers in them.
+This WordPress plugin sends the paid orders of a WooCommerce shop to [Shiplico](https://github.com/Shiplico), writes the tracking numbers in them and shows the delivery modes of Shiplico at the checkout.
 
 ## Do I need this plugin?
 
@@ -14,6 +14,7 @@ Shiplico can read the orders of a WooCommerce shop without a plugin, with a key 
 | Problems of an order | In Shiplico | In Shiplico and in a note of the order |
 | Pickup points | Not read | Colissimo, and the other plugins with a filter |
 | Tracking number | In a note of the order | In a note of the order |
+| Delivery modes at the checkout | You create them in WooCommerce | They come from Shiplico, with their prices |
 | Plan | All the plans | Pro, Business or Scale, because the plugin uses the API |
 
 Use one method only, or the orders arrive twice.
@@ -46,6 +47,18 @@ The plugin checks the key. It then asks Shiplico to send the tracking numbers to
 5. You create the label in Shiplico. The tracking number arrives in a note of the order.
 
 Downloads and local pickups are not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop.
+
+## Delivery modes
+
+In Shiplico, open **Delivery modes**, create a mode and offer it to the buyers. The plugin shows it at the checkout:
+
+- The buyer sees the modes that go to the country of the address, with the price for the weight of the cart.
+- The prices of Shiplico include the tax. The plugin calculates the part without tax with your shipping tax rates.
+- A product without a weight counts for 0 g. Give a weight to each product, or the price is too low.
+- A mode in another currency than the shop does not appear.
+- The modes do not use the shipping zones of WooCommerce. Your other shipping methods stay, so delete the ones that a mode replaces.
+
+The shop keeps a copy of the modes, so the checkout works when Shiplico does not answer. The plugin reads them again after each change in Shiplico, and once a day.
 
 ## Pickup points
 
