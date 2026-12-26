@@ -69,6 +69,35 @@ class Shiplico_WC_Sender {
 	}
 
 	/**
+	 * Sends the pickup point that the buyer just chose, because the buyer must know when it is too late.
+	 *
+	 * @param WC_Order        $order The order.
+	 * @param Shiplico_WC_API $api   The client.
+	 *
+	 * @return bool False when the parcel is already in a batch or has a label.
+	 */
+	public static function send_choice( WC_Order $order, Shiplico_WC_API $api ): bool {
+		// An order without a payment leaves later, with its point.
+		if ( ! self::is_waiting( $order ) ) {
+			return true;
+		}
+
+		try {
+			$answer = $api->send_order( (string) $order->get_id(), Shiplico_WC_Order_Data::build( $order ) );
+		} catch ( Shiplico_WC_API_Exception $exception ) {
+			if ( 409 === $exception->getCode() ) {
+				return false;
+			}
+			self::fail( $order, $exception, 1 );
+
+			return true;
+		}
+		self::tell_problems( $order, $answer['problems'] ?? array() );
+
+		return true;
+	}
+
+	/**
 	 * Adds "Send to Shiplico" to the actions of an order.
 	 *
 	 * @param array<string, string> $actions The actions.
