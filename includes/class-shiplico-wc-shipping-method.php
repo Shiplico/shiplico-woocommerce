@@ -43,8 +43,9 @@ class Shiplico_WC_Shipping_Method extends WC_Shipping_Method {
 		}
 		$weight = wc_get_weight( $weight, 'g' );
 
+		$country = self::territory( (string) ( $package['destination']['country'] ?? '' ), (string) ( $package['destination']['postcode'] ?? '' ) );
 		foreach ( Shiplico_WC_Delivery_Modes::all() as $mode ) {
-			$price = self::price( $mode, (string) ( $package['destination']['country'] ?? '' ), $weight );
+			$price = self::price( $mode, $country, $weight );
 			if ( null === $price ) {
 				continue;
 			}
@@ -53,6 +54,33 @@ class Shiplico_WC_Shipping_Method extends WC_Shipping_Method {
 			}
 			$this->add_mode( $mode, $price / 100, $package );
 		}
+	}
+
+	/**
+	 * Finds the French overseas territory of an address, because a buyer can choose the country France for it.
+	 *
+	 * @param string $country  The country of the buyer.
+	 * @param string $postcode The postal code of the buyer.
+	 */
+	private static function territory( string $country, string $postcode ): string {
+		if ( 'FR' !== $country || ! preg_match( '/^(97133|97150|97[1-6]|98[678])\d*$/', $postcode, $match ) ) {
+			return $country;
+		}
+		$territories = array(
+			'97133' => 'BL',
+			'97150' => 'MF',
+			'971'   => 'GP',
+			'972'   => 'MQ',
+			'973'   => 'GF',
+			'974'   => 'RE',
+			'975'   => 'PM',
+			'976'   => 'YT',
+			'986'   => 'WF',
+			'987'   => 'PF',
+			'988'   => 'NC',
+		);
+
+		return $territories[ $match[1] ];
 	}
 
 	/**
