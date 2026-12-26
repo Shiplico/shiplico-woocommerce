@@ -28,8 +28,8 @@ msgstr "https://github.com/Shiplico/shiplico-woocommerce"
 
 #. Description of the plugin
 #: shiplico-woocommerce.php:5
-msgid "Sends the paid orders to Shiplico and writes the tracking numbers in them."
-msgstr "Envoie les commandes payées à Shiplico et y inscrit les numéros de suivi."
+msgid "Sends the paid orders to Shiplico, writes the tracking numbers in them and shows your delivery modes at the checkout."
+msgstr "Envoie les commandes payées à Shiplico, y inscrit les numéros de suivi et affiche vos modes de livraison avant le paiement."
 
 #. Author of the plugin
 #: shiplico-woocommerce.php:6
@@ -41,23 +41,23 @@ msgstr "Shiplico"
 msgid "https://github.com/Shiplico"
 msgstr "https://github.com/Shiplico"
 
-#: includes/class-shiplico-wc-api.php:183
+#: includes/class-shiplico-wc-api.php:185
 msgid "The API key is missing, unknown or revoked."
 msgstr "La clé API est absente, inconnue ou révoquée."
 
-#: includes/class-shiplico-wc-api.php:185
+#: includes/class-shiplico-wc-api.php:187
 msgid "The plan of the shop does not include the API."
 msgstr "L’offre de la boutique ne comprend pas l’API."
 
 #. translators: %d: HTTP status.
-#: includes/class-shiplico-wc-api.php:189
+#: includes/class-shiplico-wc-api.php:191
 #, php-format
 msgid "Shiplico answered with the status %d."
 msgstr "Shiplico a répondu avec le statut %d."
 
 #: includes/class-shiplico-wc-integration.php:21
-msgid "Sends the paid orders to Shiplico and writes the tracking numbers in them. In Shiplico, choose the source \"CSV file\" for this shop, so the orders do not arrive twice."
-msgstr "Envoie les commandes payées à Shiplico et y inscrit les numéros de suivi. Dans Shiplico, choisissez la source « Fichier CSV » pour cette boutique, afin que les commandes n’arrivent pas deux fois."
+msgid "Sends the paid orders to Shiplico, writes the tracking numbers in them and shows your delivery modes at the checkout. In Shiplico, choose the source \"CSV file\" for this shop, so the orders do not arrive twice."
+msgstr "Envoie les commandes payées à Shiplico, y inscrit les numéros de suivi et affiche vos modes de livraison avant le paiement. Dans Shiplico, choisissez la source « Fichier CSV » pour cette boutique, afin que les commandes n’arrivent pas deux fois."
 
 #: includes/class-shiplico-wc-integration.php:34
 msgid "API key"
@@ -79,17 +79,17 @@ msgstr "Envoyer le numéro de suivi à l’acheteur par e-mail"
 msgid "Without this option, the number goes in a private note of the order."
 msgstr "Sans cette option, le numéro est inscrit dans une note privée de la commande."
 
-#: includes/class-shiplico-wc-integration.php:77
+#: includes/class-shiplico-wc-integration.php:79
 msgid "The orders go to Shiplico, but the tracking numbers do not come back: the address of the shop must start with https://."
 msgstr "Les commandes partent vers Shiplico, mais les numéros de suivi ne reviennent pas : l’adresse de la boutique doit commencer par https://."
 
 #. translators: %s: explanation of the error.
-#: includes/class-shiplico-wc-integration.php:84
+#: includes/class-shiplico-wc-integration.php:86
 #, php-format
 msgid "The connection to Shiplico does not work. %s"
 msgstr "La connexion à Shiplico ne fonctionne pas. %s"
 
-#: includes/class-shiplico-wc-integration.php:89
+#: includes/class-shiplico-wc-integration.php:91
 msgid "The shop is connected to Shiplico."
 msgstr "La boutique est connectée à Shiplico."
 
@@ -113,6 +113,10 @@ msgstr "Shiplico attend une correction avant l’expédition :"
 msgid "- %1$s: %2$s"
 msgstr "- %1$s : %2$s"
 
+#: includes/class-shiplico-wc-shipping-method.php:25
+msgid "The delivery modes that you offer in Shiplico."
+msgstr "Les modes de livraison que vous proposez dans Shiplico."
+
 #. translators: %s: tracking number.
 #: includes/class-shiplico-wc-tracking.php:50
 #, php-format
@@ -125,9 +129,6 @@ msgstr "L’étiquette avec le numéro de suivi %s a été annulée dans Shiplic
 msgid "Your parcel leaves with %1$s. Tracking number: %2$s. %3$s"
 msgstr "Votre colis part avec %1$s. Numéro de suivi : %2$s. %3$s"
 
-#: shiplico-woocommerce.php:75
+#: shiplico-woocommerce.php:77
 msgid "Settings"
 msgstr "Réglages"
-
-
-
