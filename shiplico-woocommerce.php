@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Shiplico for WooCommerce
  * Plugin URI: https://github.com/Shiplico/shiplico-woocommerce
- * Description: Sends the paid orders to Shiplico, writes the tracking numbers in them and shows your delivery modes at the checkout.
+ * Description: Shows your carriers with their prices at the checkout, then sends the paid orders to Shiplico and writes the tracking numbers in them.
  * Author: Shiplico
  * Author URI: https://github.com/Shiplico
  * Version: 0.1.0

@@ -2,7 +2,10 @@
 
 [![CI](https://github.com/Shiplico/shiplico-woocommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-woocommerce/actions/workflows/ci.yml)
 
-This WordPress plugin sends the paid orders of a WooCommerce shop to [Shiplico](https://github.com/Shiplico), writes the tracking numbers in them, shows the delivery modes of Shiplico at the checkout and lets the buyer choose a pickup point.
+This plugin connects a WooCommerce shop to [Shiplico](https://github.com/Shiplico). It covers the two parts of a delivery:
+
+- **At the checkout**: your buyers see the carriers of the shop, with the price for their address and the weight of their cart.
+- **After the payment**: Shiplico gets the order, checks the address and makes the label. The tracking number arrives in the order. The buyer can choose a pickup point on a map.
 
 ## Do I need this plugin?
 
@@ -10,11 +13,11 @@ Shiplico can read the orders of a WooCommerce shop without a plugin, with a key 
 
 | | Without the plugin | With the plugin |
 |---|---|---|
+| Carriers at the checkout | You create them in WooCommerce | They come from Shiplico, with their prices |
 | Orders | You click **Read the orders** | They arrive when they are paid |
 | Problems of an order | In Shiplico | In Shiplico and in a note of the order |
 | Pickup points | Not read | The buyer chooses the point on a map after the payment |
 | Tracking number | In a note of the order | In a note of the order |
-| Delivery modes at the checkout | You create them in WooCommerce | They come from Shiplico, with their prices |
 | Plan | All the plans | Pro, Business or Scale, because the plugin uses the API |
 
 Use one method only, or the orders arrive twice.
@@ -38,19 +41,7 @@ The plugin works with the order tables of WooCommerce (HPOS) and with the block 
 
 The plugin checks the key. It then asks Shiplico to send the tracking numbers to the shop.
 
-## How it works
-
-1. An order gets the status **Processing**. The plugin puts it in the queue of WooCommerce, so the checkout never waits for Shiplico.
-2. The queue sends the order to Shiplico. If Shiplico does not answer, the plugin tries again five times during about nine hours, then writes a private note.
-3. If Shiplico finds a problem, such as a missing phone number, the plugin writes it in a private note.
-4. You correct the order and save it: the plugin sends it again. **Send to Shiplico** in the actions of the order does the same.
-5. You create the label in Shiplico. The tracking number arrives in a note of the order.
-
-Downloads and local pickups are not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop.
-
-For a parcel that needs a customs declaration, the plugin also sends the products and their prices without the taxes. You type the customs code and the country of origin once for each product in Shiplico.
-
-## Delivery modes
+## Carriers at the checkout
 
 In Shiplico, open **Delivery modes**, create a mode and offer it to the buyers. The plugin shows it at the checkout:
 
@@ -61,6 +52,18 @@ In Shiplico, open **Delivery modes**, create a mode and offer it to the buyers. 
 - The modes do not use the shipping zones of WooCommerce. Your other shipping methods stay, so delete the ones that a mode replaces.
 
 The shop keeps a copy of the modes, so the checkout works when Shiplico does not answer. The plugin reads them again after each change in Shiplico, and once a day.
+
+## After the payment
+
+1. An order gets the status **Processing**. The plugin puts it in the queue of WooCommerce, so the checkout never waits for Shiplico.
+2. The queue sends the order to Shiplico. If Shiplico does not answer, the plugin tries again five times during about nine hours, then writes a private note.
+3. If Shiplico finds a problem, such as a missing phone number, the plugin writes it in a private note.
+4. You correct the order and save it: the plugin sends it again. **Send to Shiplico** in the actions of the order does the same.
+5. You create the label in Shiplico. The tracking number arrives in a note of the order.
+
+Downloads and local pickups are not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop.
+
+For a parcel that needs a customs declaration, the plugin also sends the products and their prices without the taxes. You type the customs code and the country of origin once for each product in Shiplico.
 
 ## Pickup points
 

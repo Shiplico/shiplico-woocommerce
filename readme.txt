@@ -8,16 +8,16 @@ Stable tag: 0.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Sends the paid orders to Shiplico, writes the tracking numbers in them and shows your delivery modes at the checkout.
+Shows your carriers with their prices at the checkout, then sends the paid orders to Shiplico and writes the tracking numbers in them.
 
 == Description ==
 
-Shiplico checks your orders before you ship them, then creates the labels of your carriers. This plugin connects your WooCommerce shop to Shiplico.
+Shiplico gives the carriers and their prices to your checkout. After the payment, it checks the orders and creates the labels. This plugin connects your WooCommerce shop to Shiplico.
 
+* The delivery modes that you create in Shiplico appear at the checkout, with a price for each country and each weight.
 * An order goes to Shiplico when it is paid. The checkout never waits for Shiplico.
 * If an order has a problem, such as a missing phone number, the plugin writes it in a private note.
 * When the label is created, the tracking number arrives in the order. You choose whether the buyer receives it by email.
-* The delivery modes that you create in Shiplico appear at the checkout, with a price for each country and each weight.
 * For a delivery to a pickup point, the buyer chooses the point on a map after the payment.
 * The pickup points of the official Colissimo plugin are sent. A filter adds the points of the other plugins.
 
@@ -55,7 +55,7 @@ The address of the shop must start with https:// to receive the tracking numbers
 
 = Do I need this plugin? =
 
-No. Shiplico can also read the orders with a key of the REST API of WooCommerce, without a plugin. The plugin adds the automatic sending, the notes about the problems and the pickup points. Use one method only, or the orders arrive twice.
+No. Shiplico can also read the orders with a key of the REST API of WooCommerce, without a plugin. The plugin adds the carriers at the checkout, the automatic sending, the notes about the problems and the pickup points. Use one method only, or the orders arrive twice.
 
 = Which orders are sent? =
 

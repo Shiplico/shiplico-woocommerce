@@ -1,6 +1,6 @@
 {
     "name": "shiplico/shiplico-woocommerce",
-    "description": "WooCommerce plugin that sends the orders to Shiplico and writes the tracking numbers in them",
+    "description": "WooCommerce plugin that shows the carriers of Shiplico at the checkout, sends the orders and writes the tracking numbers in them",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "homepage": "https://github.com/Shiplico/shiplico-woocommerce",
