@@ -88,8 +88,7 @@ class Shiplico_WC_Webhook {
 		$parcel  = $message['data'] ?? array();
 		if ( Shiplico_WC_Delivery_Modes::EVENT === $event ) {
 			as_enqueue_async_action( Shiplico_WC_Delivery_Modes::ACTION, array(), 'shiplico' );
-			// The number of a specimen does not exist at the carrier.
-		} elseif ( in_array( $event, self::EVENTS, true ) && empty( $parcel['simulated'] ) && empty( $parcel['isReturn'] ) ) {
+		} elseif ( in_array( $event, self::EVENTS, true ) && empty( $parcel['isReturn'] ) ) {
 			as_enqueue_async_action( Shiplico_WC_Tracking::ACTION, array( $event, $parcel ), 'shiplico' );
 		}
 

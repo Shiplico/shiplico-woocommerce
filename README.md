@@ -61,7 +61,7 @@ The shop keeps a copy of the modes, so the checkout works when Shiplico does not
 4. You correct the order and save it: the plugin sends it again. **Send to Shiplico** in the actions of the order does the same.
 5. You create the label in Shiplico. The tracking number arrives in a note of the order.
 
-Downloads and local pickups are not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop.
+Downloads and local pickups are not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight.
 
 For a parcel that needs a customs declaration, the plugin also sends the products and their prices without the taxes. You type the customs code and the country of origin once for each product in Shiplico.
 

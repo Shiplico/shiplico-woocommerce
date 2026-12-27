@@ -48,7 +48,6 @@ class WebhookTest extends ShopTestCase {
 					'trackingUrl'    => 'https://www.ups.com/track?tracknum=1Z999AA10123456784',
 					'trackingPage'   => null,
 					'isReturn'       => false,
-					'simulated'      => false,
 				),
 			)
 		);
@@ -123,7 +122,6 @@ class WebhookTest extends ShopTestCase {
 
 	public function ignored(): array {
 		return array(
-			'specimen'     => array( 'label.created', array( 'simulated' => true ) ),
 			'return'       => array( 'return.created', array( 'isReturn' => true ) ),
 			'another shop' => array(
 				'label.created',
