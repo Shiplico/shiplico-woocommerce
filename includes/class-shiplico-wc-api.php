@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Shiplico_WC_API {
 
-	const URL = 'https://api.shiplico.example';
+	const URL = 'https://api.shiplico.com';
 
 	/**
 	 * The key of the shop.
