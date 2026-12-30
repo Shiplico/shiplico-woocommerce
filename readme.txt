@@ -21,7 +21,7 @@ Shiplico gives the carriers and their prices to your checkout. After the payment
 * For a delivery to a pickup point, the buyer chooses the point on a map after the payment.
 * The pickup points of the official Colissimo plugin are sent. A filter adds the points of the other plugins.
 
-You need a Shiplico account with the API. The Pro, Business and Scale plans include the API.
+You need a Shiplico account. Every plan includes the API.
 
 = External services =
 

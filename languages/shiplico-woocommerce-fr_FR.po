@@ -46,8 +46,8 @@ msgid "The API key is missing, unknown or revoked."
 msgstr "La clé API est absente, inconnue ou révoquée."
 
 #: includes/class-shiplico-wc-api.php:200
-msgid "The plan of the shop does not include the API."
-msgstr "L’offre de la boutique ne comprend pas l’API."
+msgid "The API refuses the access."
+msgstr "L’API refuse l’accès."
 
 #. translators: %d: HTTP status.
 #: includes/class-shiplico-wc-api.php:204

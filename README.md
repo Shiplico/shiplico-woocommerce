@@ -18,7 +18,6 @@ Shiplico can read the orders of a WooCommerce shop without a plugin, with a key 
 | Problems of an order | In Shiplico | In Shiplico and in a note of the order |
 | Pickup points | Not read | The buyer chooses the point on a map after the payment |
 | Tracking number | In a note of the order | In a note of the order |
-| Plan | All the plans | Pro, Business or Scale, because the plugin uses the API |
 
 Use one method only, or the orders arrive twice.
 
