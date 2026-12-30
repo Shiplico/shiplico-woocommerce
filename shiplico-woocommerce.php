@@ -5,7 +5,7 @@
  * Description: Shows your carriers with their prices at the checkout, then sends the paid orders to Shiplico and writes the tracking numbers in them.
  * Author: Shiplico
  * Author URI: https://github.com/Shiplico
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHIPLICO_WC_VERSION', '0.1.0' );
+define( 'SHIPLICO_WC_VERSION', '0.1.1' );
 
 add_action(
 	'before_woocommerce_init',

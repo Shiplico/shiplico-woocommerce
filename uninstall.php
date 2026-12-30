@@ -7,7 +7,7 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-define( 'SHIPLICO_WC_VERSION', '0.1.0' );
+define( 'SHIPLICO_WC_VERSION', '0.1.1' );
 require_once __DIR__ . '/includes/class-shiplico-wc-api-exception.php';
 require_once __DIR__ . '/includes/class-shiplico-wc-api.php';
 

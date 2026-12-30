@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1](https://github.com/Shiplico/shiplico-woocommerce/compare/v0.1.0...v0.1.1) (2026-12-30)
+
+### Bug Fixes
+
+* say that the api refuses the access when the status is 403 ([15fd57c](https://github.com/Shiplico/shiplico-woocommerce/commit/15fd57cd3e94a4dbb3f362ac3e08d54df5e0539a))
+
 ## [0.1.0](https://github.com/Shiplico/shiplico-woocommerce/compare/v0.0.0...v0.1.0) (2026-12-28)
 
 ### Features
