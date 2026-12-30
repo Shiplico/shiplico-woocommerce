@@ -197,7 +197,7 @@ class Shiplico_WC_API {
 			case 401:
 				return __( 'The API key is missing, unknown or revoked.', 'shiplico-woocommerce' );
 			case 403:
-				return __( 'The plan of the shop does not include the API.', 'shiplico-woocommerce' );
+				return __( 'The API refuses the access.', 'shiplico-woocommerce' );
 		}
 
 		/* translators: %d: HTTP status. */

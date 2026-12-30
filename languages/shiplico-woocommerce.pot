@@ -44,7 +44,7 @@ msgid "The API key is missing, unknown or revoked."
 msgstr ""
 
 #: includes/class-shiplico-wc-api.php:200
-msgid "The plan of the shop does not include the API."
+msgid "The API refuses the access."
 msgstr ""
 
 #. translators: %d: HTTP status.
